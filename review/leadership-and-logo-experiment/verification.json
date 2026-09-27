@@ -1,0 +1,139 @@
+{
+  "url": "http://localhost:3000/about#mission-and-partners",
+  "viewports": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "textInsidePlaque": true,
+      "paragraphSize": "15px",
+      "setWidths": [
+        2976,
+        2975.999755859375
+      ],
+      "marqueeWidth": 1440,
+      "internalGap": 72.00000381469727,
+      "seamGap": 72,
+      "duration": 115199.99999999999
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "brokenImages": [],
+      "textInsidePlaque": true,
+      "paragraphSize": "15px",
+      "setWidths": [
+        2976,
+        2975.999755859375
+      ],
+      "marqueeWidth": 1024,
+      "internalGap": 72.00000286102295,
+      "seamGap": 72,
+      "duration": 115199.99999999999
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "brokenImages": [],
+      "textInsidePlaque": true,
+      "paragraphSize": "15px",
+      "setWidths": [
+        2976,
+        2976.000244140625
+      ],
+      "marqueeWidth": 768,
+      "internalGap": 71.9999988079071,
+      "seamGap": 72,
+      "duration": 115199.99999999999
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "textInsidePlaque": true,
+      "paragraphSize": "14px",
+      "setWidths": [
+        2304,
+        2303.999755859375
+      ],
+      "marqueeWidth": 390,
+      "internalGap": 48.00000476837158,
+      "seamGap": 48,
+      "duration": 88800.00000000001
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "brokenImages": [],
+      "textInsidePlaque": true,
+      "paragraphSize": "14px",
+      "setWidths": [
+        2304,
+        2304
+      ],
+      "marqueeWidth": 320,
+      "internalGap": 47.99999523162842,
+      "seamGap": 48,
+      "duration": 88800.00000000001
+    }
+  ],
+  "motion": [
+    {
+      "width": 1440,
+      "seam": {
+        "before": 0.02587890625,
+        "after": -0.025833332911133766,
+        "displacement": -0.051712239161133766
+      },
+      "pxPerSecond": 25.833333333333336
+    },
+    {
+      "width": 1024,
+      "seam": {
+        "before": 0.02587890625,
+        "after": -0.025833332911133766,
+        "displacement": -0.051712239161133766
+      },
+      "pxPerSecond": 25.833333333333336
+    },
+    {
+      "width": 768,
+      "seam": {
+        "before": 0.02587890625,
+        "after": -0.025833332911133766,
+        "displacement": -0.051712239161133766
+      },
+      "pxPerSecond": 25.833333333333336
+    },
+    {
+      "width": 390,
+      "seam": {
+        "before": 0.02587890625,
+        "after": -0.02594594657421112,
+        "displacement": -0.05182485282421112
+      },
+      "pxPerSecond": 25.945945945945944
+    },
+    {
+      "width": 320,
+      "seam": {
+        "before": 0.02587890625,
+        "after": -0.02594594657421112,
+        "displacement": -0.05182485282421112
+      },
+      "pxPerSecond": 25.945945945945944
+    }
+  ],
+  "errors": [],
+  "frameSample": {
+    "frames": 120,
+    "elapsed": 1983.1999999999998,
+    "pxPerSecond": 25.833345098830172,
+    "minSpeed": 25.83132530120419,
+    "maxSpeed": 25.838323353293788,
+    "maxFrameInterval": 16.800000000000182
+  },
+  "animationLayouts": 0,
+  "pauseControls": "Hover, keyboard focus, explicit pause and resume passed",
+  "reducedMotion": "Static grid exposes all 12 brands at desktop, tablet and mobile sizes"
+}

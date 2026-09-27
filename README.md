@@ -67,7 +67,7 @@ Unknown service, package and offer slugs render a not-found page. Travel Package
 - Arabic and Urdu choices demonstrate selector interaction only. English remains the actual document language; reviewed translations and locale routing are deferred. Full Arabic/Urdu linguistic and RTL visual review remains production work.
 - The contact form demonstrates browser validation and a success state. It has no submission endpoint, tracking, storage or outgoing messages.
 - Legal pages contain explicitly marked draft layout/prototype information, not final legal wording.
-- The About page now contains a dedicated mission-and-partners area based on the supplied sketch. The mission wording is proposed copy pending client approval, and the leadership portrait slot remains visibly marked until an approved photograph is supplied.
+- The About page contains a navy-and-gold mission-and-partners area with an illustrative Earth visual and a gentle, seamless airline logo loop. The mission wording is proposed copy pending client approval. See [the feature review guide](review/leadership-and-logo-experiment/README.md) for responsive captures, verification and rollback notes.
 - The airline carousel uses original-colour logo assets for 12 regional and international brands. Logo display is a prototype network reference and must not be treated as confirmation of a commercial partnership.
 
 ## Known limitations
