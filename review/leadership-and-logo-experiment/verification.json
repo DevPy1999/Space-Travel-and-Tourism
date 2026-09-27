@@ -12,7 +12,7 @@
         2976
       ],
       "marqueeWidth": 1440,
-      "internalGap": 71.99999618530273,
+      "internalGap": 72.00000381469727,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -24,10 +24,10 @@
       "paragraphSize": "14px",
       "setWidths": [
         2976,
-        2976
+        2976.000244140625
       ],
       "marqueeWidth": 1024,
-      "internalGap": 72.00000095367432,
+      "internalGap": 71.99999904632568,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -39,10 +39,10 @@
       "paragraphSize": "14px",
       "setWidths": [
         2976,
-        2975.999755859375
+        2976
       ],
       "marqueeWidth": 768,
-      "internalGap": 71.999995470047,
+      "internalGap": 72.00000739097595,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -54,10 +54,10 @@
       "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2303.999755859375
+        2304
       ],
       "marqueeWidth": 390,
-      "internalGap": 48.000006675720215,
+      "internalGap": 48.00000476837158,
       "seamGap": 48,
       "duration": 88800.00000000001
     },
@@ -69,10 +69,10 @@
       "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2304
+        2303.999755859375
       ],
       "marqueeWidth": 320,
-      "internalGap": 48.0000057220459,
+      "internalGap": 47.99999237060547,
       "seamGap": 48,
       "duration": 88800.00000000001
     }
@@ -127,10 +127,10 @@
   "errors": [],
   "frameSample": {
     "frames": 120,
-    "elapsed": 1983.1999999999998,
-    "pxPerSecond": 25.833350141185964,
+    "elapsed": 1983.2999999999997,
+    "pxPerSecond": 25.833333333333336,
     "minSpeed": 25.8303030303029,
-    "maxSpeed": 25.83832335329389,
+    "maxSpeed": 25.838323353293788,
     "maxFrameInterval": 16.800000000000182
   },
   "animationLayouts": 0,
