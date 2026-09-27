@@ -9,10 +9,10 @@
       "paragraphSize": "18px",
       "setWidths": [
         2976,
-        2975.999755859375
+        2976
       ],
       "marqueeWidth": 1440,
-      "internalGap": 71.99999809265137,
+      "internalGap": 71.99999618530273,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -24,10 +24,10 @@
       "paragraphSize": "14px",
       "setWidths": [
         2976,
-        2975.999755859375
+        2976
       ],
       "marqueeWidth": 1024,
-      "internalGap": 72.00000381469727,
+      "internalGap": 72.00000095367432,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -39,10 +39,10 @@
       "paragraphSize": "14px",
       "setWidths": [
         2976,
-        2976.000244140625
+        2975.999755859375
       ],
       "marqueeWidth": 768,
-      "internalGap": 71.99999904632568,
+      "internalGap": 71.999995470047,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -54,10 +54,10 @@
       "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2304.000244140625
+        2303.999755859375
       ],
       "marqueeWidth": 390,
-      "internalGap": 48.000003814697266,
+      "internalGap": 48.000006675720215,
       "seamGap": 48,
       "duration": 88800.00000000001
     },
@@ -69,10 +69,10 @@
       "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2304.000244140625
+        2304
       ],
       "marqueeWidth": 320,
-      "internalGap": 48.000000953674316,
+      "internalGap": 48.0000057220459,
       "seamGap": 48,
       "duration": 88800.00000000001
     }
@@ -127,11 +127,11 @@
   "errors": [],
   "frameSample": {
     "frames": 120,
-    "elapsed": 1983.2000000000007,
-    "pxPerSecond": 25.83345098830173,
-    "minSpeed": 25.78313253011975,
-    "maxSpeed": 25.868263473055713,
-    "maxFrameInterval": 16.80000000000109
+    "elapsed": 1983.1999999999998,
+    "pxPerSecond": 25.833350141185964,
+    "minSpeed": 25.8303030303029,
+    "maxSpeed": 25.83832335329389,
+    "maxFrameInterval": 16.800000000000182
   },
   "animationLayouts": 0,
   "pauseControls": "Hover, keyboard focus, explicit pause and resume passed",

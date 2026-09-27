@@ -275,7 +275,7 @@
 /* Original leadership and mission composition. */
 .mission-partners{padding:0 0 88px;background:var(--color-navy);color:white;overflow:hidden;scroll-margin-top:110px}
 .mission-stage{position:relative;width:100%;max-width:1680px;min-height:660px;margin-inline:auto;isolation:isolate;background:var(--color-navy);overflow:hidden}
-.mission-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 68% 45%,rgba(46,48,146,.2),transparent 34%),linear-gradient(90deg,transparent 0 35%,rgba(255,255,255,.018) 35% 100%)}
+.mission-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--color-navy)}
 .mission-portrait{position:absolute;inset:0 auto 0 0;width:35%;border-bottom-right-radius:100% 58%;overflow:hidden;background:#fff}
 .mission-portrait img{object-fit:cover;object-position:left center;filter:grayscale(1);transform:scale(1.1);transform-origin:left center}
 .mission-divider{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -285,7 +285,7 @@
 .mission-route{position:absolute;z-index:1;right:5%;top:8%;width:25%;height:100px;color:var(--color-gold);pointer-events:none}
 .mission-route span{position:absolute;left:0;right:28px;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--color-gold));transform:rotate(-14deg);transform-origin:right center}
 .mission-route svg{position:absolute;right:0;top:4px;width:34px;height:34px;transform:rotate(-12deg)}
-.mission-plaque{position:absolute;z-index:2;left:46%;right:7%;top:17%;bottom:13%;display:grid;place-items:center;color:var(--color-gold)}
+.mission-plaque{position:absolute;z-index:2;left:42%;right:4%;top:17%;bottom:13%;display:grid;place-items:center;color:var(--color-gold)}
 .mission-plaque>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 24px 55px rgba(0,0,0,.2))}
 .mission-plaque>svg path{fill:currentColor}
 .mission-plaque-copy{position:relative;z-index:1;width:min(82%,720px);text-align:center;color:var(--color-navy)}
