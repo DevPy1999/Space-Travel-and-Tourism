@@ -277,7 +277,7 @@
 .mission-stage{position:relative;width:100%;max-width:1680px;min-height:660px;margin-inline:auto;isolation:isolate;background:var(--color-navy);overflow:hidden}
 .mission-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 68% 45%,rgba(46,48,146,.2),transparent 34%),linear-gradient(90deg,transparent 0 35%,rgba(255,255,255,.018) 35% 100%)}
 .mission-portrait{position:absolute;inset:0 auto 0 0;width:35%;border-bottom-right-radius:100% 58%;overflow:hidden;background:#fff}
-.mission-portrait img{object-fit:cover;object-position:left center;filter:grayscale(1)}
+.mission-portrait img{object-fit:cover;object-position:left center;filter:grayscale(1);transform:scale(1.1);transform-origin:left center}
 .mission-divider{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mission-divider path{fill:none;stroke:var(--color-gold);stroke-width:.23;vector-effect:non-scaling-stroke}
 .leadership-kicker{position:absolute;left:38%;top:15%;display:grid;gap:9px;color:white;font-size:10px;font-weight:700;letter-spacing:2px}
