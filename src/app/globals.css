@@ -272,29 +272,27 @@
 
 @media(prefers-reduced-motion:reduce){.partner-rail{scroll-behavior:auto}}
 
-/* Mission: a quiet orbital visual paired with the existing gold plaque. */
-.mission-partners{padding:0 0 80px;background:var(--color-navy);color:white;overflow:hidden;scroll-margin-top:110px}
-.mission-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:64px;align-items:center;padding-block:76px 88px;isolation:isolate}
-.mission-stage:before{content:'';position:absolute;z-index:-1;inset:0 -80px;background:radial-gradient(ellipse at 24% 45%,rgba(46,70,130,.19),transparent 55%);pointer-events:none}
-.mission-visual{min-width:0;margin:0;position:relative;text-align:center}
-.mission-visual-kicker{position:relative;z-index:2;margin:0 0 16px;color:#ead29c;font-size:10px;letter-spacing:2.8px}
-.mission-planet{position:relative;width:100%;aspect-ratio:1;isolation:isolate}
-.mission-atmosphere{position:absolute;z-index:-1;inset:1%;border-radius:50%;background:radial-gradient(circle,rgba(103,160,204,.18),rgba(72,104,152,.08) 50%,transparent 70%)}
-.mission-earth{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(circle,#000 53%,transparent 72%)}
-.mission-orbit{position:absolute;z-index:1;left:-3%;top:22%;width:106%;height:56%;border:1px solid rgba(188,149,68,.4);border-radius:50%;transform:rotate(-28deg);pointer-events:none}
-.mission-orbit--outer{border-top-color:rgba(188,149,68,.16);border-right-color:rgba(188,149,68,.22)}
-.mission-orbit--outer:after{content:'';position:absolute;right:10%;top:15%;width:6px;height:6px;border-radius:50%;background:#e4c780;box-shadow:0 0 12px rgba(228,199,128,.35)}
-.mission-orbit--inner{left:8%;top:8%;width:84%;height:84%;transform:rotate(24deg);border-color:rgba(188,149,68,.13);border-bottom-color:transparent}
-.mission-visual-caption{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px;color:#c4d1e1;font-size:12px;letter-spacing:.4px}
-.mission-visual-caption>span{width:26px;height:1px;background:var(--color-gold)}
-.mission-plaque{position:relative;min-width:0;display:grid;place-items:center;align-self:stretch;margin-block:12px;padding:80px 44px;color:var(--color-gold)}
-.mission-plaque>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 20px 32px rgba(0,0,0,.15));pointer-events:none}
+/* Original leadership and mission composition. */
+.mission-partners{padding:0 0 88px;background:var(--color-navy);color:white;overflow:hidden;scroll-margin-top:110px}
+.mission-stage{position:relative;width:100%;max-width:1680px;min-height:660px;margin-inline:auto;isolation:isolate;background:var(--color-navy);overflow:hidden}
+.mission-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 68% 45%,rgba(46,48,146,.2),transparent 34%),linear-gradient(90deg,transparent 0 35%,rgba(255,255,255,.018) 35% 100%)}
+.mission-portrait{position:absolute;inset:0 auto 0 0;width:35%;border-bottom-right-radius:100% 58%;overflow:hidden;background:#fff}
+.mission-portrait img{object-fit:cover;object-position:left center;filter:grayscale(1);transform:scale(1.1);transform-origin:left center}
+.mission-divider{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mission-divider path{fill:none;stroke:var(--color-gold);stroke-width:.23;vector-effect:non-scaling-stroke}
+.leadership-kicker{position:absolute;left:38%;top:15%;display:grid;gap:9px;color:white;font-size:10px;font-weight:700;letter-spacing:2px}
+.leadership-kicker i{display:block;width:40px;height:2px;background:var(--color-gold)}
+.mission-route{position:absolute;z-index:1;right:5%;top:8%;width:25%;height:100px;color:var(--color-gold);pointer-events:none}
+.mission-route span{position:absolute;left:0;right:28px;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--color-gold));transform:rotate(-14deg);transform-origin:right center}
+.mission-route svg{position:absolute;right:0;top:4px;width:34px;height:34px;transform:rotate(-12deg)}
+.mission-plaque{position:absolute;z-index:2;left:46%;right:7%;top:17%;bottom:13%;display:grid;place-items:center;color:var(--color-gold)}
+.mission-plaque>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 24px 55px rgba(0,0,0,.2))}
 .mission-plaque>svg path{fill:currentColor}
-.mission-plaque-copy{position:relative;z-index:1;width:100%;max-width:480px;text-align:center;color:var(--color-navy)}
-.mission-plaque-copy .eyebrow{margin-bottom:20px;color:var(--color-navy);font-size:12px;letter-spacing:4px}
-.mission-plaque-copy>i{display:block;width:42px;height:1px;margin:0 auto 26px;background:var(--color-navy);opacity:.65}
-.mission-plaque-copy h2{color:var(--color-navy);font-size:clamp(27px,2.45vw,36px);line-height:1.25;letter-spacing:-1px;text-wrap:balance}
-.mission-plaque-copy p{margin:26px auto 0;color:var(--color-navy);font-size:15px;line-height:1.8;text-wrap:pretty}
+.mission-plaque-copy{position:relative;z-index:1;width:min(82%,720px);text-align:center;color:var(--color-navy)}
+.mission-plaque-copy .eyebrow{margin-bottom:18px;color:var(--color-navy);font-size:clamp(12px,1.15vw,17px);letter-spacing:5px}
+.mission-plaque-copy>i{display:block;width:52px;height:1px;margin:0 auto clamp(28px,4vh,44px);background:var(--color-navy)}
+.mission-plaque-copy h2{color:var(--color-navy);font-size:clamp(27px,2.6vw,43px);line-height:1.25;letter-spacing:-1.2px}
+.mission-plaque-copy p{max-width:650px;margin:clamp(26px,4vh,44px) auto 0;color:var(--color-navy);font-size:clamp(14px,1.25vw,18px);line-height:1.75}
 .partners-block{position:relative;margin-top:0;padding-top:56px;border-top:1px solid rgba(188,149,68,.35)}
 .partners-block:before{content:none}
 .partners-heading{position:relative;margin-bottom:36px}
@@ -322,27 +320,38 @@
 @media(hover:hover) and (pointer:fine){
   .partner-marquee:hover .partner-track{animation-play-state:paused}
 }
-@media(max-width:1100px){
-  .mission-stage{gap:36px}
-  .mission-plaque{padding:72px 32px}
+@media(max-width:1000px){
+  .mission-stage{min-height:590px}
+  .mission-portrait{width:38%}
+  .mission-plaque{left:43%;right:4%;top:19%;bottom:13%}
+  .leadership-kicker{left:41%;top:13%}
 }
-@media(max-width:900px){
-  .mission-stage{grid-template-columns:1fr;gap:32px;padding-block:56px 64px}
-  .mission-visual{width:min(100%,480px);justify-self:center}
-  .mission-plaque{width:min(100%,620px);justify-self:center;margin:0;padding:76px 54px}
-  .mission-plaque-copy h2{font-size:32px}
+@media(max-width:800px){
+  .mission-stage{min-height:940px}
+  .mission-portrait{inset:0 0 auto;width:100%;height:48%;border-bottom-right-radius:72% 36%}
+  .mission-portrait img{object-position:left 38%}
+  .mission-divider{display:none}
+  .leadership-kicker{left:auto;right:7%;top:6%;padding:10px 12px;background:rgba(1,33,71,.82)}
+  .mission-route{right:7%;top:49%;width:45%}
+  .mission-plaque{left:6%;right:6%;top:52%;bottom:4%}
+  .mission-plaque-copy{width:80%}
+  .mission-plaque-copy .eyebrow{font-size:12px;letter-spacing:3px;margin-bottom:12px}
+  .mission-plaque-copy>i{margin-bottom:22px}
+  .mission-plaque-copy h2{font-size:clamp(25px,5vw,34px)}
+  .mission-plaque-copy p{margin-top:24px;font-size:14px}
+  .partners-block{padding-top:62px}
 }
 @media(max-width:600px){
-  .mission-partners{padding-bottom:48px;scroll-margin-top:90px}
-  .mission-stage{gap:28px;padding-block:40px 48px}
-  .mission-visual-kicker{font-size:9px;letter-spacing:2.2px;margin-bottom:8px}
-  .mission-visual-caption{margin-top:10px;font-size:11px}
-  .mission-plaque{padding:64px 26px}
-  .mission-plaque-copy .eyebrow{font-size:10px;letter-spacing:3px;margin-bottom:16px}
-  .mission-plaque-copy>i{margin-bottom:20px}
-  .mission-plaque-copy h2{font-size:26px;letter-spacing:-.8px}
-  .mission-plaque-copy p{font-size:14px;line-height:1.75;margin-top:22px}
-  .partners-block{padding-top:36px}
+  .mission-partners{padding-bottom:62px;scroll-margin-top:90px}
+  .mission-stage{min-height:780px}
+  .mission-portrait{height:45%;border-bottom-right-radius:78% 32%}
+  .leadership-kicker{right:5%;top:4%;font-size:8px}
+  .mission-route{top:44%;width:54%}
+  .mission-plaque{left:3%;right:3%;top:47%;bottom:3%}
+  .mission-plaque-copy{width:84%}
+  .mission-plaque-copy h2{font-size:24px}
+  .mission-plaque-copy p{font-size:12px;line-height:1.6;margin-top:18px}
+  .partners-block{padding-top:40px}
   .partners-heading{margin-bottom:28px}
   .partners-heading h2{font-size:29px}
   .partner-carousel{--partner-item-width:144px;--partner-gap:48px;--partner-step-duration:7.4s}

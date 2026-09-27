@@ -6,13 +6,13 @@
       "scrollWidth": 1440,
       "brokenImages": [],
       "textInsidePlaque": true,
-      "paragraphSize": "15px",
+      "paragraphSize": "18px",
       "setWidths": [
         2976,
         2975.999755859375
       ],
       "marqueeWidth": 1440,
-      "internalGap": 72.00000381469727,
+      "internalGap": 71.99999809265137,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -21,13 +21,13 @@
       "scrollWidth": 1024,
       "brokenImages": [],
       "textInsidePlaque": true,
-      "paragraphSize": "15px",
+      "paragraphSize": "14px",
       "setWidths": [
         2976,
         2975.999755859375
       ],
       "marqueeWidth": 1024,
-      "internalGap": 72.00000286102295,
+      "internalGap": 72.00000381469727,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -36,13 +36,13 @@
       "scrollWidth": 768,
       "brokenImages": [],
       "textInsidePlaque": true,
-      "paragraphSize": "15px",
+      "paragraphSize": "14px",
       "setWidths": [
         2976,
         2976.000244140625
       ],
       "marqueeWidth": 768,
-      "internalGap": 71.9999988079071,
+      "internalGap": 71.99999904632568,
       "seamGap": 72,
       "duration": 115199.99999999999
     },
@@ -51,13 +51,13 @@
       "scrollWidth": 390,
       "brokenImages": [],
       "textInsidePlaque": true,
-      "paragraphSize": "14px",
+      "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2303.999755859375
+        2304.000244140625
       ],
       "marqueeWidth": 390,
-      "internalGap": 48.00000476837158,
+      "internalGap": 48.000003814697266,
       "seamGap": 48,
       "duration": 88800.00000000001
     },
@@ -66,13 +66,13 @@
       "scrollWidth": 320,
       "brokenImages": [],
       "textInsidePlaque": true,
-      "paragraphSize": "14px",
+      "paragraphSize": "12px",
       "setWidths": [
         2304,
-        2304
+        2304.000244140625
       ],
       "marqueeWidth": 320,
-      "internalGap": 47.99999523162842,
+      "internalGap": 48.000000953674316,
       "seamGap": 48,
       "duration": 88800.00000000001
     }
@@ -127,11 +127,11 @@
   "errors": [],
   "frameSample": {
     "frames": 120,
-    "elapsed": 1983.1999999999998,
-    "pxPerSecond": 25.833345098830172,
-    "minSpeed": 25.83132530120419,
-    "maxSpeed": 25.838323353293788,
-    "maxFrameInterval": 16.800000000000182
+    "elapsed": 1983.2000000000007,
+    "pxPerSecond": 25.83345098830173,
+    "minSpeed": 25.78313253011975,
+    "maxSpeed": 25.868263473055713,
+    "maxFrameInterval": 16.80000000000109
   },
   "animationLayouts": 0,
   "pauseControls": "Hover, keyboard focus, explicit pause and resume passed",

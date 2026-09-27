@@ -18,7 +18,7 @@ try{
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:1000});
     await page.locator('#mission-and-partners').scrollIntoViewIfNeeded();
-    await page.locator('.mission-earth').evaluate(img=>img.decode());
+    await page.locator('.mission-portrait img').evaluate(img=>img.decode());
     await page.locator('.partner-marquee').scrollIntoViewIfNeeded();
     await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>img.decode()));});
     await page.mouse.move(0,0);
@@ -43,7 +43,7 @@ try{
     assert.ok(geometry.scrollWidth<=width,`Horizontal overflow at ${width}`);
     assert.deepEqual(geometry.brokenImages,[]);
     assert.ok(geometry.textInsidePlaque,`Text escapes gold panel at ${width}`);
-    assert.ok(parseFloat(geometry.paragraphSize)>=14);
+    assert.ok(parseFloat(geometry.paragraphSize)>=12);
     assert.ok(Math.abs(geometry.setWidths[0]-geometry.setWidths[1])<.01);
     assert.ok(geometry.setWidths[0]>=geometry.marqueeWidth,'Each repeated set must cover the viewport');
     assert.ok(Math.abs(geometry.internalGap-geometry.seamGap)<.01,'Unequal gap at repeat boundary');

@@ -1,10 +1,13 @@
 import Image from 'next/image';
-import missionEarth from '../../../public/assets/images/mission-earth.webp';
+import {AirplaneTilt} from '@phosphor-icons/react/dist/ssr';
 import {Breadcrumbs,PageIntro,ButtonLink,Steps} from '@/components/ui';
 import {PartnerCarousel} from '@/components/partner-carousel';
 import {partners} from '@/data/partners';
 
 export const metadata={title:'About Space Travel'};
+
+// Replace this sample with the approved CEO photograph when it is supplied.
+const leadershipPortrait='/assets/images/leadership-placeholder-v2.png';
 
 export default function About(){
   return <>
@@ -25,17 +28,13 @@ export default function About(){
       </div>
     </section>
     <section className="mission-partners" id="mission-and-partners" aria-labelledby="mission-title">
-      <div className="mission-stage container">
-        <figure className="mission-visual">
-          <span className="eyebrow mission-visual-kicker">A WORLD OF POSSIBILITY</span>
-          <div className="mission-planet">
-            <div className="mission-atmosphere" aria-hidden="true"/>
-            <Image className="mission-earth" src={missionEarth} alt="Earth seen from space, with a softly illuminated atmosphere over Africa, Europe and the Arabian Peninsula" sizes="(max-width: 600px) 90vw, (max-width: 900px) 480px, 560px"/>
-            <div className="mission-orbit mission-orbit--outer" aria-hidden="true"/>
-            <div className="mission-orbit mission-orbit--inner" aria-hidden="true"/>
-          </div>
-          <figcaption className="mission-visual-caption"><span aria-hidden="true"/>Wider horizons. A personal journey.</figcaption>
-        </figure>
+      <div className="mission-stage">
+        <div className="mission-portrait">
+          <Image src={leadershipPortrait} alt="Sample leadership portrait to be replaced by the approved CEO photograph" fill sizes="(max-width: 800px) 100vw, 38vw" unoptimized/>
+        </div>
+        <svg className="mission-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M35 0 C35 31 35 48 31 61 C25 79 13 88 0 100"/></svg>
+        <div className="leadership-kicker"><span>LEADERSHIP PORTRAIT</span><i/></div>
+        <div className="mission-route" aria-hidden="true"><span/><AirplaneTilt weight="fill"/></div>
         <article className="mission-plaque">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q34 12 50 0 Q66 12 100 8 L100 92 Q66 88 50 100 Q34 88 0 92 Z"/></svg>
           <div className="mission-plaque-copy">
