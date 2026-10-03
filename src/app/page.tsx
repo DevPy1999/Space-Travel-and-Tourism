@@ -5,7 +5,7 @@ import {
   WhatsApp,
   TrustStrip,
   SectionHeading,
-  ServiceCard,
+  ServiceShowcaseCard,
   PackageCard,
   OfferCard,
   InquiryPanel,
@@ -28,9 +28,9 @@ export default function Home() {
 
     <TrustStrip/>
 
-    <section className="section container">
+    <section className="section container home-service-section">
       <SectionHeading eyebrow="TRAVEL, MADE MORE PERSONAL" title="Every journey starts somewhere." text="One team to help you take the next step." href="/services" link="Explore our services"/>
-      <div className="service-grid">{services.map(s => <ServiceCard key={s.slug} service={s}/>)}</div>
+      <div className="service-showcase" aria-label="Travel services">{services.map((s,index) => <ServiceShowcaseCard key={s.slug} service={s} index={index}/>)}</div>
     </section>
 
     <section className="journey-editorial">
