@@ -579,3 +579,29 @@
   .desktop-nav a:hover,.desktop-nav a:focus-visible,.site-header .header-wa .button:hover,.site-footer .footer-grid>div>a:hover,.site-footer .footer-grid>div>a:hover svg,.site-header .language:hover svg:last-child{transform:none}
 }
 
+/* Keep the supplied mark large and legible without exposing its oversized white canvas. */
+.brand{gap:11px}
+.brand-mark{position:relative;display:block;width:37px;height:68px;overflow:hidden;flex:0 0 37px}
+.brand-mark img{position:absolute;left:50%;top:50%;width:92px!important;height:92px!important;max-width:none;transform:translate(-50%,-50%)}
+.brand>span:last-child{font-size:19px;font-weight:800;letter-spacing:1.2px}
+.site-header .brand-mark img{mix-blend-mode:multiply}
+
+.site-footer .footer-brand{padding:0;background:transparent;border:0;border-radius:0}
+.site-footer .footer-brand .brand{color:#f2f6f9}
+.site-footer .footer-brand .brand-mark{width:40px;height:72px;flex-basis:40px}
+.site-footer .footer-brand .brand-mark img{width:98px!important;height:98px!important;filter:grayscale(1) invert(1);mix-blend-mode:screen}
+.site-footer .footer-brand .brand>span:last-child{font-size:18px}
+.site-footer .footer-grid h3:after{height:2px;background:var(--color-gold)}
+.site-footer .footer-grid>div>a{background-image:linear-gradient(var(--color-gold),var(--color-gold))}
+.site-footer .footer-grid>div>a:hover{color:#e1b957}
+.site-footer a.footer-muted:hover{color:#e1b957}
+.site-footer .footer-contact-link{color:#fff!important}
+.site-footer .footer-contact-link:hover{color:#e1b957!important}
+.site-footer .footer-bottom a:hover{color:#e1b957;text-decoration-color:var(--color-gold)}
+
+@media(max-width:600px){
+  .brand-mark{width:34px;height:62px;flex-basis:34px}
+  .brand-mark img{width:84px!important;height:84px!important}
+  .brand>span:last-child{font-size:16px}
+}
+

@@ -1,0 +1,35 @@
+{
+  "report": [
+    {
+      "width": 1440,
+      "state": "ready",
+      "frames": "240",
+      "drawCalls": "20",
+      "triangles": "3600",
+      "p50": 183.39999999999418,
+      "p95": 250.10000000000582,
+      "over50ms": 179,
+      "overflow": false,
+      "minLinkFont": 14,
+      "pause": true,
+      "reducedMotion": true,
+      "offscreen": true
+    },
+    {
+      "width": 390,
+      "state": "ready",
+      "frames": "240",
+      "drawCalls": "12",
+      "triangles": "3584",
+      "p50": 66.60000000000218,
+      "p95": 83.29999999999927,
+      "over50ms": 131,
+      "overflow": false,
+      "minLinkFont": 14,
+      "pause": true,
+      "reducedMotion": true,
+      "offscreen": true
+    }
+  ],
+  "errors": []
+}

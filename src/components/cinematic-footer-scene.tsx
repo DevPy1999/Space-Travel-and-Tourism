@@ -35,7 +35,7 @@ export function CinematicFooterScene(){
     if('requestIdleCallback'in window){
       idleCallback=window.requestIdleCallback(()=>void start(),{timeout:1800});
     }else{
-      idleTimer=window.setTimeout(()=>void start(),700);
+      idleTimer=Number(globalThis.setTimeout(()=>void start(),700));
     }
     const onPreference=()=>controller.current?.setMotion(!reduced.matches&&!pausedRef.current);
     reduced.addEventListener('change',onPreference);
