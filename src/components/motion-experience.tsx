@@ -33,7 +33,9 @@ export function MotionExperience(){
             reveal?.unobserve(entry.target);
           });
         },{threshold:.08});
-        document.querySelectorAll('main .section-heading, main .page-intro-copy, main .package-card, main .content-block').forEach(element=>reveal?.observe(element));
+        if(pathname!=='/'){
+          document.querySelectorAll('main .section-heading, main .page-intro-copy, main .package-card, main .content-block').forEach(element=>reveal?.observe(element));
+        }
       }
       const marqueeObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.target.classList.toggle('is-offscreen',!entry.isIntersecting));});
       document.querySelectorAll('.partner-carousel').forEach(element=>marqueeObserver.observe(element));

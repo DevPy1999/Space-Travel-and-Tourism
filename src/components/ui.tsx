@@ -11,7 +11,23 @@ import {CinematicFooterScene} from '@/components/cinematic-footer-scene';
 export const icons={flight:AirplaneTilt,hotel:Bed,visa:IdentificationBadge,passport:IdentificationCard,package:SuitcaseRolling};
 export const whatsappNumber='923097609121';
 export const officeAddress='Prince Faisal Bin Fahd Road, 8219, Madinat Al Umal, Al Khobar 34441, Saudi Arabia';
-export function Brand(){return <Link href="/" className="brand" aria-label="Space Travel and Tourism home"><span className="brand-mark" aria-hidden="true"><Image src="/assets/logo/space-travel.png" alt="" width={104} height={104}/></span><span>SPACE TRAVEL<small>AND TOURISM</small></span></Link>}
+export function BrandMark({className}:{className?:string}){
+  return (
+    <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477 1051" fill="currentColor" aria-hidden="true">
+      <path d="M 243.5 10.0 L 251.0 10.5 L 255.5 19.0 L 258.5 78.0 L 268.5 188.0 L 275.5 246.0 L 287.5 322.0 L 315.5 446.0 L 340.0 531.5 L 319.0 530.5 L 309.0 523.5 L 288.0 513.5 L 269.0 507.5 L 240.0 503.5 L 215.0 504.5 L 198.0 507.5 L 176.0 514.5 L 164.0 520.5 L 142.5 519.0 L 151.5 502.0 L 166.5 459.0 L 180.5 405.0 L 191.5 352.0 L 213.5 211.0 L 235.5 24.0 L 237.5 15.0 L 243.5 10.0 Z M 214.5 539.0 L 271.0 539.5 L 300.0 544.5 L 337.0 555.5 L 372.0 571.5 L 398.0 587.5 L 411.5 598.0 L 414.5 608.0 L 409.0 615.5 L 400.0 616.5 L 371.0 596.5 L 330.0 576.5 L 297.0 566.5 L 257.0 560.5 L 218.0 560.5 L 188.0 564.5 L 146.0 576.5 L 118.0 589.5 L 112.0 589.5 L 105.5 584.0 L 104.5 575.0 L 110.0 568.5 L 122.0 562.5 L 160.0 548.5 L 191.0 541.5 L 214.5 539.0 Z M 224.5 584.0 L 264.0 584.5 L 307.0 593.5 L 331.0 602.5 L 351.0 612.5 L 388.0 638.5 L 402.5 652.0 L 421.5 674.0 L 443.5 709.0 L 459.5 750.0 L 467.5 795.0 L 467.5 830.0 L 459.5 875.0 L 441.5 920.0 L 429.5 940.0 L 413.5 961.0 L 381.0 992.5 L 342.0 1017.5 L 319.0 1027.5 L 297.0 1034.5 L 254.0 1041.5 L 223.0 1041.5 L 205.0 1039.5 L 164.0 1029.5 L 121.0 1009.5 L 88.0 985.5 L 60.5 957.0 L 43.5 933.0 L 30.5 909.0 L 23.5 892.0 L 14.5 861.0 L 9.5 824.0 L 9.5 802.0 L 12.5 774.0 L 23.5 733.0 L 43.5 692.0 L 67.5 660.0 L 86.0 641.5 L 106.0 625.5 L 144.0 603.5 L 185.0 589.5 L 224.5 584.0 Z M 213.0 624.5 L 176.0 631.5 L 141.0 645.5 L 105.0 669.5 L 79.5 695.0 L 59.5 724.0 L 50.5 742.0 L 41.5 767.0 L 36.5 790.0 L 34.5 810.0 L 35.5 843.0 L 42.5 877.0 L 58.5 915.0 L 76.5 942.0 L 104.0 970.5 L 134.0 991.5 L 170.0 1007.5 L 206.0 1015.5 L 246.0 1016.5 L 285.0 1009.5 L 326.0 992.5 L 354.0 973.5 L 379.5 949.0 L 401.5 918.0 L 412.5 896.0 L 420.5 873.0 L 426.5 841.0 L 426.5 800.0 L 418.5 761.0 L 404.5 728.0 L 385.5 699.0 L 358.0 670.5 L 328.0 649.5 L 308.0 639.5 L 286.0 631.5 L 248.0 624.5 L 213.0 624.5 Z" fillRule="evenodd" clipRule="evenodd"/>
+    </svg>
+  );
+}
+export function Brand(){
+  return (
+    <Link href="/" className="brand" aria-label="Space Travel and Tourism home">
+      <span className="brand-mark" aria-hidden="true">
+        <BrandMark/>
+      </span>
+      <span>SPACE TRAVEL<small>AND TOURISM</small></span>
+    </Link>
+  );
+}
 export function WhatsApp({label='Ask on WhatsApp',context='general travel assistance',disabled=false}:{label?:string;context?:string;disabled?:boolean}){const[message,setMessage]=useState(`Hello Space Travel, I’d like to ask about ${context}.`);const openWhatsApp=()=>window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.trim())}`,'_blank','noopener,noreferrer');return <Dialog.Root><Dialog.Trigger asChild><button className="button whatsapp" disabled={disabled}><WhatsappLogo size={21}/>{label}</button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="dialog inquiry-dialog"><Dialog.Title>Message Space Travel</Dialog.Title><Dialog.Description>Write or edit your message, then continue to WhatsApp.</Dialog.Description><label>Your message<textarea rows={5} value={message} onChange={e=>setMessage(e.target.value)} placeholder="How can we help with your journey?"/></label><p className="small muted">WhatsApp: +92 309 7609121</p><button className="button whatsapp dialog-action" type="button" disabled={!message.trim()} onClick={openWhatsApp}><WhatsappLogo size={21}/>Continue to WhatsApp</button><Dialog.Close className="close" aria-label="Close WhatsApp message"><X size={24}/></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root>}
 const nav=[['Home','/'],['Services','/services'],['Packages','/packages'],['Offers','/offers'],['About','/about'],['Contact','/contact']];
 export function Header(){const path=usePathname();const[open,setOpen]=useState(false);const[locale,setLocale]=useState('English');return <><div className="utility"><div className="container"><span>Personal assistance. Thoughtful journeys.</span><span>Design preview · Sample content</span></div></div><header className="site-header"><div className="container header-inner"><Brand/><nav className="desktop-nav" aria-label="Main navigation">{nav.map(([n,h])=><Link key={h} href={h} aria-current={(h==='/'?path===h:path.startsWith(h))?'page':undefined}><span>{n}</span></Link>)}</nav><div className="header-actions"><Dropdown.Root><Dropdown.Trigger className="language" aria-label="Choose language"><Globe size={20}/><span>{locale==='English'?'EN':locale==='Arabic'?'AR':'UR'}</span><CaretDown size={12}/></Dropdown.Trigger><Dropdown.Portal><Dropdown.Content className="dropdown" align="end" sideOffset={12}><p>Language preview</p>{['English','Arabic','Urdu'].map(l=><Dropdown.Item key={l} onSelect={()=>setLocale(l)}>{l}{l===locale&&<CheckCircle size={18}/>}</Dropdown.Item>)}<small>English content only.<br/>Reviewed translations to follow.</small></Dropdown.Content></Dropdown.Portal></Dropdown.Root><div className="header-wa"><WhatsApp/></div><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger className="mobile-toggle" aria-label="Open navigation"><List size={26}/></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="mobile-menu"><Dialog.Title>Explore Space Travel</Dialog.Title><Dialog.Description>Where would you like to go?</Dialog.Description><nav aria-label="Mobile navigation">{nav.map(([n,h])=><Link key={h} href={h} onClick={()=>setOpen(false)} aria-current={path===h?'page':undefined}>{n}<ArrowUpRight/></Link>)}</nav><WhatsApp/><Dialog.Close className="close" aria-label="Close navigation"><X size={24}/></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root></div></div></header></>}
@@ -21,7 +37,57 @@ export function SectionHeading({eyebrow,title,text,href,link}:{eyebrow:string;ti
 export function ServiceCard({service:s}:{service:Service}){const Icon=icons[s.icon];return <Link className="service-card" href={serviceHref(s)}><span className="icon-box"><Icon size={32}/></span><h3>{s.name}</h3><p>{s.description}</p><span className="card-link">View Service<ArrowUpRight size={19}/></span></Link>}
 const showcaseImages:Record<Service['icon'],string>={flight:'/assets/images/service-showcase-flight.jpg',hotel:'/assets/images/service-showcase-hotel.jpg',visa:'/assets/images/service-showcase-visa.jpg',passport:'/assets/images/service-showcase-passport.jpg',package:'/assets/images/service-showcase-packages.jpg'};
 export function ServiceShowcaseCard({service:s,index}:{service:Service;index:number}){const Icon=icons[s.icon];return <Link className="service-showcase-card" href={serviceHref(s)}><Image className="service-showcase-image" src={showcaseImages[s.icon]} alt="" fill sizes="(max-width: 1100px) 260px, 20vw"/><span className="service-showcase-shade"/><span className="service-showcase-icon" aria-hidden="true"><Icon size={24} weight="regular"/></span><span className="service-showcase-copy"><span className="service-showcase-index">{String(index+1).padStart(2,'0')}</span><h3>{s.name}</h3><span className="service-showcase-reveal"><span>{s.description}</span><span className="service-showcase-link">Explore service <ArrowUpRight size={17}/></span></span></span></Link>}
-export function PackageCard({item:p}:{item:TravelPackage}){return <article className="package-card"><Link className="package-image" href={`/packages/${p.slug}`} tabIndex={-1} aria-hidden="true"><Image src={p.image} alt={`${p.destination} city view`} fill sizes="(max-width: 700px) 100vw, 33vw"/><span className="photo-label">Example package</span></Link><div className="package-body"><div className="meta"><span>{p.country}</span><span><Clock size={15}/>{p.duration} nights</span></div><h3><Link href={`/packages/${p.slug}`}>{p.title}</Link></h3><p className="small">{p.inclusions.slice(0,2).join(' · ')}</p><p className="small muted">{p.dates} · Placeholder</p><div className="package-price"><div><span className="small">From </span><strong>SAR {p.price.toLocaleString()}</strong><small>Sample price · {p.status}</small></div><Link href={`/packages/${p.slug}`} className="round-link" aria-label={`View Package: ${p.title}`}><ArrowUpRight size={24}/></Link></div><button className="sr-only" disabled>Booking unavailable in prototype</button><div className="card-inquiry"><WhatsApp label="Ask About This Package" context={p.title}/></div></div></article>}
+export function PackageCard({item:p}:{item:TravelPackage}){
+  return (
+    <article className="package-card">
+      <Link className="package-image" href={`/packages/${p.slug}`} tabIndex={-1} aria-hidden="true">
+        <Image
+          src={p.image}
+          alt={`${p.destination} city view`}
+          fill
+          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        />
+        <span className="photo-label">Example package</span>
+      </Link>
+      <div className="package-body">
+        <div className="package-content">
+          <div className="meta">
+            <span className="package-destination">{p.country}</span>
+            <span className="package-nights">
+              <Clock size={14} weight="regular" aria-hidden="true" />
+              {p.duration} nights
+            </span>
+          </div>
+          <h3 className="package-title">
+            <Link href={`/packages/${p.slug}`}>{p.title}</Link>
+          </h3>
+          <p className="package-desc">{p.inclusions.slice(0, 2).join(' · ')}</p>
+          <p className="package-dates">{p.dates} · Placeholder</p>
+        </div>
+        <div className="package-footer">
+          <div className="package-price">
+            <div className="price-details">
+              <span className="price-label">From</span>
+              <strong className="price-figure">SAR {p.price.toLocaleString()}</strong>
+              <small className="price-sub">Sample price · {p.status}</small>
+            </div>
+            <Link
+              href={`/packages/${p.slug}`}
+              className="round-link"
+              aria-label={`View package: ${p.title}`}
+            >
+              <ArrowUpRight size={19} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
+          <button className="sr-only" disabled>Booking unavailable in prototype</button>
+          <div className="card-inquiry">
+            <WhatsApp label="Ask About This Package" context={p.title} />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 export function OfferCard({item:o}:{item:Offer}){return <article className="offer-card"><Link href={`/offers/${o.slug}`} className="offer-thumb"><Image src={o.image} alt={`${o.partner} flyer: ${o.title}`} width={190} height={340}/></Link><div><span className="badge">{o.status}</span><p className="eyebrow">{o.partner}</p><h3>{o.title}</h3><p>{o.benefit}</p><p className="small muted">{o.endDate}</p><div className="offer-actions"><Link className="text-link" href={`/offers/${o.slug}`}>View Flyer<ArrowUpRight size={19}/></Link><WhatsApp label="Ask About This Offer" context={`${o.title} by ${o.partner}`}/></div></div></article>}
 const travelPromises=[
   {Icon:ChatsCircle,number:'01',title:'Personal travel assistance',summary:'A real person to help make sense of the details.',detail:'Start with a conversation, then shape the journey around what matters to you.'},
