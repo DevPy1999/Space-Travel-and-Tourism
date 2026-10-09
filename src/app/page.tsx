@@ -12,9 +12,10 @@ import {
 } from '@/components/ui';
 import {services, packages, offers} from '@/data/content';
 import HeroSlider from '@/components/hero-slider';
+import {HomeMotionContainer} from '@/components/home-motion';
 
 export default function Home() {
-  return <>
+  return <HomeMotionContainer>
     <section className="hero container">
       <div className="hero-copy">
         <span className="eyebrow"><span className="gold-line"/>YOUR JOURNEY, PERSONALLY SUPPORTED</span>
@@ -106,5 +107,5 @@ export default function Home() {
     </section>
 
     <InquiryPanel label="Start a WhatsApp Conversation"/>
-  </>;
+  </HomeMotionContainer>;
 }
