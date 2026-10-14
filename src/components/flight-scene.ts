@@ -3,8 +3,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 export type FlightScene={dispose:()=>void;setMotion:(enabled:boolean)=>void};
 
-// Bake volumetric density and self-shadowing once. The animation uses only
-// textured billboards; there is no raymarching or noise generation per frame.
+// Bake a soft cloud volume once, then reuse it as lightweight billboards.
+// This keeps the flight scene self-contained without a photographic plate.
 function cloudTexture(renderer:THREE.WebGLRenderer){
   const target=new THREE.WebGLRenderTarget(256,128,{depthBuffer:false});
   const material=new THREE.ShaderMaterial({
@@ -47,9 +47,9 @@ export async function createFlightScene(host:HTMLDivElement):Promise<FlightScene
   renderer.setClearColor(0x000000,0);renderer.domElement.setAttribute('aria-hidden','true');
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(39,1,.1,80);
-  scene.add(new THREE.HemisphereLight(0xdbefff,0x6e8193,2.6));
+  scene.add(new THREE.HemisphereLight(0xe8efee,0x817866,2.6));
   const sun=new THREE.DirectionalLight(0xfff1dd,3.3);sun.position.set(4,6,-3);scene.add(sun);
-  const fill=new THREE.DirectionalLight(0xd4eaff,1.2);fill.position.set(-2,2,7);scene.add(fill);
+  const fill=new THREE.DirectionalLight(0xe8dfcc,1.2);fill.position.set(-2,2,7);scene.add(fill);
 
   let model:THREE.Group;
   try{model=(await new GLTFLoader().loadAsync('/assets/models/b787.glb')).scene;}
@@ -62,18 +62,22 @@ export async function createFlightScene(host:HTMLDivElement):Promise<FlightScene
     if(object instanceof THREE.Mesh){
       (Array.isArray(object.material)?object.material:[object.material]).forEach(material=>{
         if(material instanceof THREE.MeshStandardMaterial){
-          material.roughness=.4;material.metalness=.18;
-          // Keep the windows and light wings while giving the painted
-          // fuselage a deep navy finish consistent with the footer.
+          material.roughness=.28;material.metalness=.12;
+          // Preserve the supplied aircraft geometry and animation, but give
+          // its placeholder green paint a restrained, generic airline livery.
+          // No carrier branding is implied until the client supplies it.
           material.onBeforeCompile=shader=>{
             shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
               float greenDominance=diffuseColor.g-max(diffuseColor.r,diffuseColor.b);
-              float paintGreen=smoothstep(.002,.018,greenDominance)*smoothstep(.018,.055,diffuseColor.g);
-              float paintShade=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-              vec3 navy=vec3(.11,.25,.42)+vec3(paintShade*.3);
-              diffuseColor.rgb=mix(diffuseColor.rgb,navy,paintGreen*.98);`);
+              float placeholderGreen=smoothstep(.002,.018,greenDominance)*smoothstep(.018,.055,diffuseColor.g);
+              float luminance=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+              float darkLivery=smoothstep(.28,.08,luminance)*(1.-placeholderGreen);
+              vec3 fuselage=vec3(.88,.91,.93);
+              vec3 tailNavy=vec3(.025,.13,.24);
+              diffuseColor.rgb=mix(diffuseColor.rgb,fuselage,placeholderGreen);
+              diffuseColor.rgb=mix(diffuseColor.rgb,tailNavy,darkLivery*.84);`);
           };
-          material.customProgramCacheKey=()=> 'navy-airliner-v3';
+          material.customProgramCacheKey=()=> 'neutral-airliner-v4';
           if(material.map)material.map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
         }
       });
@@ -90,21 +94,31 @@ export async function createFlightScene(host:HTMLDivElement):Promise<FlightScene
     const scale=4+(i%3)*1.4;sprite.scale.set(scale*2,scale,1);
     clouds.push({sprite,x,speed:.27+depth*.11});scene.add(sprite);
   }
-  const contrailLength=6.2;
-  const contrailGeometry=new THREE.PlaneGeometry(contrailLength,1,32,1);
-  const contrailMaterials=[.17,.43].map((width,index)=>new THREE.ShaderMaterial({
+  const contrailLength=7.3;
+  const contrailGeometry=new THREE.PlaneGeometry(contrailLength,1,48,1);
+  const contrailMaterials=[.12,.31,.62].map((width,index)=>new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,side:THREE.DoubleSide,
-    uniforms:{uTime:{value:0},uStrength:{value:index===0?.62:.2}},
+    uniforms:{uTime:{value:0},uStrength:{value:[.46,.18,.065][index]}},
     vertexShader:`varying vec2 vUv;uniform float uTime;
       void main(){vUv=uv;vec3 p=position;
-        p.y=(uv.y-.5)*${width.toFixed(2)}*(1.+uv.x*.6);
-        p.y+=sin(uv.x*11.-uTime*1.3)*.035*uv.x;
+        float spread=smoothstep(.02,.86,uv.x);
+        p.y=(uv.y-.5)*${width.toFixed(2)}*(1.+spread*.78);
+        p.y+=(sin(uv.x*8.7-uTime*.31)*.012+sin(uv.x*17.3+uTime*.18)*.006)*spread;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
     fragmentShader:`varying vec2 vUv;uniform float uTime;uniform float uStrength;
-      void main(){float cross=1.-smoothstep(.18,1.,abs(vUv.y*2.-1.));
-        float fade=smoothstep(.02,.08,vUv.x)*(1.-smoothstep(.76,1.,vUv.x));
-        float wisps=.85+.15*sin(vUv.x*42.-uTime*2.2);
-        gl_FragColor=vec4(vec3(.88,.94,1.),cross*fade*wisps*uStrength);}`
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+      float fbm(vec2 p){return .57*noise(p)+.29*noise(p*2.03)+.14*noise(p*4.11);}
+      void main(){
+        float distanceFromCenter=abs(vUv.y*2.-1.);
+        float feather=1.-smoothstep(.16,1.,distanceFromCenter);
+        float emerge=smoothstep(.015,.12,vUv.x);
+        float dissipate=1.-smoothstep(.64,1.,vUv.x);
+        float breakup=.52+.48*fbm(vec2(vUv.x*11.-uTime*.035,vUv.y*5.7));
+        float wisps=.72+.28*fbm(vec2(vUv.x*27.+uTime*.02,vUv.y*12.));
+        vec3 vapour=mix(vec3(.78,.84,.88),vec3(.98,.99,1.),.5);
+        gl_FragColor=vec4(vapour,feather*emerge*dissipate*breakup*wisps*uStrength);
+      }`
   }));
   const engineMesh=model.getObjectByName('airplane_787.001')??model.children.find(child=>child instanceof THREE.Mesh);
   if(!engineMesh){renderer.dispose();throw new Error('Aircraft engine geometry is unavailable');}
@@ -132,11 +146,15 @@ export async function createFlightScene(host:HTMLDivElement):Promise<FlightScene
     const dt=previous?Math.min((time-previous)/1000,.035):0;previous=time;
     if(!still)elapsed+=dt;
     const damping=1-Math.exp(-dt*3.5);scroll+=(scrollTarget-scroll)*damping;
-    const observerTravel=elapsed*.23+.18*Math.sin(elapsed*.38);
-    const aircraftWobble=.14*Math.sin(elapsed*.82)+.04*Math.sin(elapsed*1.64);
-    plane.position.set((small?0:2.25)+.1*Math.sin(elapsed*.38),(small?-1.1:.12)+aircraftWobble,0);
+    // A long, steady cruise reads as forward travel without the distracting
+    // rocking that a short looping sine motion creates.
+    const observerTravel=elapsed*.29+.12*Math.sin(elapsed*.22);
+    const cruiseDrift=.58*Math.sin(elapsed*.18);
+    const altitudeSettle=.032*Math.sin(elapsed*.54)+.012*Math.sin(elapsed*1.06);
+    const courseCorrection=.012*Math.sin(elapsed*.42);
+    plane.position.set((small?0:2.25)+cruiseDrift,(small?-1.1:.12)+altitudeSettle,.10*Math.sin(elapsed*.18));
     plane.scale.setScalar(small?.75:1);
-    plane.rotation.set(.025*Math.sin(elapsed*.76),.038*Math.sin(elapsed*.46),-.04+.075*Math.sin(elapsed*.72));
+    plane.rotation.set(.007*Math.sin(elapsed*.61),courseCorrection,-.028+.016*Math.sin(elapsed*.51));
     contrailMaterials.forEach(material=>{material.uniforms.uTime.value=elapsed;});
     cameraTarget.set(pointerX*.22+.1*Math.sin(observerTravel*.72),3.8+pointerY*.12+scroll*.12+.18*Math.sin(observerTravel*2.3)+.055*Math.sin(observerTravel*4.3),(small?10:9.4)+.16*Math.sin(observerTravel*.85));
     if(still)camera.position.copy(cameraTarget);else camera.position.lerp(cameraTarget,damping);
