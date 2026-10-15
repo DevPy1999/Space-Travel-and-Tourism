@@ -190,11 +190,13 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
       registerReveal(whyLink, 'fade-up', 480);
     }
 
-    // --- Section 8: Traveller Stories ---
-    const storiesIntro = root.querySelector<HTMLElement>('.stories-intro');
-    registerReveal(storiesIntro, 'fade-up', 120);
-    const storyGrid = root.querySelector<HTMLElement>('.story-grid');
-    registerStaggerGroup(storyGrid, '.story-card', 'fade-up', 200, 170);
+    // --- Section 8: Client Experience ---
+    const testimonialsIntro = root.querySelector<HTMLElement>('.testimonials-intro');
+    registerReveal(testimonialsIntro, 'fade-up', 120);
+    const testimonialFeature = root.querySelector<HTMLElement>('.testimonial-feature');
+    registerReveal(testimonialFeature, 'fade-up', 200);
+    const testimonialGrid = root.querySelector<HTMLElement>('.testimonial-grid');
+    registerStaggerGroup(testimonialGrid, '.testimonial-card', 'fade-up', 280, 130);
 
     // --- Section 9: Inquiry Panel ---
     const inquiryPanel = root.querySelector<HTMLElement>('.inquiry-panel');

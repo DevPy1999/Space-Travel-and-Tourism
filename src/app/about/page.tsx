@@ -4,7 +4,7 @@ import {Breadcrumbs,PageIntro,ButtonLink,Steps} from '@/components/ui';
 import {PartnerCarousel} from '@/components/partner-carousel';
 import {partners} from '@/data/partners';
 
-export const metadata={title:'About Space Travel'};
+export const metadata={title:'About Space Travel',description:'Learn how Space Travel and Tourism offers personal support for journeys from Al Khobar and beyond.'};
 
 // Replace this sample with the approved CEO photograph when it is supplied.
 const leadershipPortrait='/assets/images/leadership-placeholder-v2.png';
@@ -21,9 +21,8 @@ export default function About(){
           <p>This company introduction is proposed copy for review. The final company story, team information and credentials will be supplied by Space Travel.</p>
         </div>
         <aside className="aside-panel">
-          <h2>Company information</h2>
-          <p>Tourism licence: To be provided</p>
-          <p>Commercial registration: To be provided</p>
+          <h2>Visit our office</h2>
+          <p>Prince Faisal Bin Fahd Road, 8219, Madinat Al Umal, Al Khobar 34441, Saudi Arabia</p>
         </aside>
       </div>
     </section>

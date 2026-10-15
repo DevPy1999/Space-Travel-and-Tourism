@@ -1,12 +1,10 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef} from 'react';
 import type {FlightScene} from './flight-scene';
 
 export function CinematicFooterScene(){
   const host=useRef<HTMLDivElement>(null);
   const controller=useRef<FlightScene|null>(null);
-  const [paused,setPaused]=useState(false);
-  const pausedRef=useRef(false);
   useEffect(()=>{
     const container=host.current;
     if(!container)return;
@@ -21,7 +19,7 @@ export function CinematicFooterScene(){
         const scene=await createFlightScene(container);
         if(cancelled){scene.dispose();return;}
         controller.current=scene;
-        scene.setMotion(!reduced.matches&&!pausedRef.current);
+        scene.setMotion(!reduced.matches);
       }catch{container.dataset.scene='fallback';}
     };
     const preload=new IntersectionObserver(entries=>{
@@ -37,7 +35,7 @@ export function CinematicFooterScene(){
     }else{
       idleTimer=Number(globalThis.setTimeout(()=>void start(),700));
     }
-    const onPreference=()=>controller.current?.setMotion(!reduced.matches&&!pausedRef.current);
+    const onPreference=()=>controller.current?.setMotion(!reduced.matches);
     reduced.addEventListener('change',onPreference);
     return()=>{
       cancelled=true;preload.disconnect();window.clearTimeout(idleTimer);
@@ -45,11 +43,5 @@ export function CinematicFooterScene(){
       reduced.removeEventListener('change',onPreference);controller.current?.dispose();controller.current=null;
     };
   },[]);
-  return <>
-    <div ref={host} className="footer-cinematic-scene" aria-hidden="true" data-scene="waiting"/>
-    <button className="flight-motion-toggle" type="button" aria-pressed={paused} onClick={()=>{
-      const next=!paused;pausedRef.current=next;setPaused(next);
-      controller.current?.setMotion(!next&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }}><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{paused?<path d="M3 1 11 6 3 11Z"/>:<path d="M2 1h3v10H2zM7 1h3v10H7z"/>}</svg>{paused?'Play flight':'Pause flight'}</button>
-  </>;
+  return <div ref={host} className="footer-cinematic-scene" aria-hidden="true" data-scene="waiting"/>;
 }

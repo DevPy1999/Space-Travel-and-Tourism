@@ -13,6 +13,9 @@ import {
 import {services, packages, offers} from '@/data/content';
 import HeroSlider from '@/components/hero-slider';
 import {HomeMotionContainer} from '@/components/home-motion';
+import TestimonialsSection from '@/components/testimonials-section';
+
+export const metadata={title:'Thoughtful journeys',description:'Explore flights, hotels, visa assistance, passport renewal and travel packages with Space Travel and Tourism.'};
 
 export default function Home() {
   return <HomeMotionContainer>
@@ -86,25 +89,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="section container stories-section">
-      <div className="stories-intro">
-        <span className="eyebrow">TRAVELLER STORIES</span>
-        <h2>The experience, in their words.</h2>
-        <p>These sample stories show the intended testimonial design. Replace them with verified customer feedback before the website goes live.</p>
-      </div>
-      <div className="story-grid" aria-label="Sample customer stories">
-        {[
-          ['Aisha R.','Family trip inquiry · Al Khobar','They helped us turn a long list of questions into a clear plan. The conversation felt calm, personal and easy to follow.'],
-          ['Omar K.','Flight assistance · Dammam','I could compare the options without feeling rushed. Every condition was explained before I decided what suited my journey.'],
-          ['Sana M.','Visa guidance · Riyadh','The document checklist gave me a practical place to begin and helped me understand what I still needed to confirm.'],
-        ].map(([name,meta,quote],index)=><article className={`story-card story-card-${index+1}`} key={name}>
-          <span className="sample-label">Sample review · Prototype copy</span>
-          <span className="quote-mark" aria-hidden="true">“</span>
-          <blockquote>{quote}</blockquote>
-          <div className="story-author"><strong>{name}</strong><span>{meta}</span></div>
-        </article>)}
-      </div>
-    </section>
+    <TestimonialsSection/>
 
     <InquiryPanel label="Start a WhatsApp Conversation"/>
   </HomeMotionContainer>;

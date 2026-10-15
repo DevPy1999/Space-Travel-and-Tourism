@@ -1,3 +1,3 @@
 import {Breadcrumbs,PageIntro,PackageBrowser,InquiryPanel} from '@/components/ui';
-export const metadata={title:'Travel packages'};
+export const metadata={title:'Travel packages',description:'Explore example travel packages and speak with Space Travel about planning a journey around your needs.'};
 export default function Packages(){return <><Breadcrumbs items={[{label:'Packages'}]}/><PageIntro eyebrow="YOUR NEXT CHAPTER" title="A change of scenery awaits." text="Explore a few example journeys, then talk to us about making a trip your own." image="/assets/images/packages-resort.jpg" alt="Tropical resort with palm trees and blue water"/><section className="container page-section"><p className="notice">Design examples only. All package names, destinations, dates and prices are placeholders. Availability requires an inquiry.</p><PackageBrowser/></section><InquiryPanel title="Have somewhere else in mind?" context="travel package options"/></>}
