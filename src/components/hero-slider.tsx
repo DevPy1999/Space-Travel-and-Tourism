@@ -80,6 +80,8 @@ export default function HeroSlider() {
   const [active, setActive] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
 
   const startAutoPlay = useCallback((intervalMs: number) => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -113,6 +115,28 @@ export default function HeroSlider() {
     startAutoPlay(isHovered ? 12000 : 5500);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    const diff = touchStartX.current - touchEndX.current;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
   const currentSlide = serviceSlides[active];
 
   return (
@@ -121,6 +145,9 @@ export default function HeroSlider() {
       aria-label="Welcome to Space Travel"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
     >
       <div className="hero-editorial-canvas">
         {/* Background Slides with smooth cross-fade */}
