@@ -22,7 +22,7 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
 
     // 2. HERO ENTRANCE SEQUENCE (Immediate, above the fold)
     const heroCopy = root.querySelector('.hero-copy');
-    const heroVisual = root.querySelector('.hero-visual');
+    const heroVisual = root.querySelector('.hero-visual') || root.querySelector('.hero-editorial-canvas');
 
     if (heroCopy) {
       const eyebrow = heroCopy.querySelector<HTMLElement>('.eyebrow');

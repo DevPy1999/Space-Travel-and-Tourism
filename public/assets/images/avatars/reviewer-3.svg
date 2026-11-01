@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
+  <defs>
+    <radialGradient id="bgGrad3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4a154b" />
+      <stop offset="100%" stop-color="#210523" />
+    </radialGradient>
+    <linearGradient id="skinGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2c5a2" />
+      <stop offset="100%" stop-color="#d49e77" />
+    </linearGradient>
+    <linearGradient id="shawlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a6f97" />
+      <stop offset="100%" stop-color="#013a63" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="200" r="190" fill="url(#bgGrad3)" />
+
+  <!-- Flowing Hair / Hijab -->
+  <path d="M130 160 C130 90, 270 90, 270 160 C270 270, 290 390, 290 390 L110 390 C110 390, 130 270, 130 160 Z" fill="url(#shawlGrad)" />
+  <path d="M140 180 C140 110, 260 110, 260 180 C260 250, 240 280, 200 280 C160 280, 140 250, 140 180 Z" fill="#012a4a" />
+
+  <!-- Face Oval -->
+  <path d="M160 160 C160 120, 240 120, 240 160 C240 215, 225 240, 200 240 C175 240, 160 215, 160 160 Z" fill="url(#skinGrad3)" />
+
+  <!-- Eyes & Eyebrows -->
+  <path d="M168 152 Q180 148 188 152" stroke="#251a14" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M212 152 Q220 148 232 152" stroke="#251a14" stroke-width="3" stroke-linecap="round" fill="none" />
+  <circle cx="178" cy="162" r="4.5" fill="#251a14" />
+  <circle cx="222" cy="162" r="4.5" fill="#251a14" />
+  <circle cx="180" cy="160" r="1.5" fill="#ffffff" />
+  <circle cx="224" cy="160" r="1.5" fill="#ffffff" />
+
+  <!-- Eyelashes -->
+  <path d="M172 159 L168 156" stroke="#251a14" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M228 159 L232 156" stroke="#251a14" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Nose & Smile -->
+  <path d="M198 178 Q200 186 203 186" stroke="#b87f58" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M185 204 Q200 218 215 204" stroke="#873542" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M188 205 Q200 214 212 205 Z" fill="#d95d70" />
+
+  <!-- Gold Brooch / Pin -->
+  <circle cx="200" cy="272" r="10" fill="#bc9544" stroke="#f0d58f" stroke-width="2" />
+  <circle cx="200" cy="272" r="4" fill="#ffffff" />
+</svg>
