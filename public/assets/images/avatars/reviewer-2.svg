@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
+  <defs>
+    <radialGradient id="bgGrad2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0c3b6e" />
+      <stop offset="100%" stop-color="#061d37" />
+    </radialGradient>
+    <linearGradient id="skinGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cda077" />
+      <stop offset="100%" stop-color="#ab7f56" />
+    </linearGradient>
+    <linearGradient id="suitGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14213d" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </linearGradient>
+  </defs>
+
+  <!-- Halo -->
+  <circle cx="200" cy="200" r="190" fill="url(#bgGrad2)" />
+
+  <!-- Hair Base -->
+  <path d="M145 150 C145 100, 255 100, 255 150 L255 180 L145 180 Z" fill="#201a15" />
+  <ellipse cx="200" cy="115" rx="55" ry="30" fill="#201a15" />
+
+  <!-- Neck -->
+  <path d="M180 220 L220 220 L225 270 L175 270 Z" fill="url(#skinGrad2)" />
+
+  <!-- Shirt -->
+  <path d="M175 260 L200 295 L225 260 Z" fill="#ffffff" />
+  <!-- Tie -->
+  <path d="M196 270 L204 270 L207 330 L200 340 L193 330 Z" fill="#bc9544" />
+
+  <!-- Suit Jacket -->
+  <path d="M100 390 C100 300, 150 260, 200 260 C250 260, 300 300, 300 390 Z" fill="url(#suitGrad2)" />
+  <path d="M150 260 L185 330 L175 390 L100 390 Z" fill="#1e2c4d" />
+  <path d="M250 260 L215 330 L225 390 L300 390 Z" fill="#1e2c4d" />
+
+  <!-- Head / Face -->
+  <path d="M155 160 C155 125, 245 125, 245 160 C245 220, 225 245, 200 245 C175 245, 155 220, 155 160 Z" fill="url(#skinGrad2)" />
+
+  <!-- Beard Trim -->
+  <path d="M165 195 C165 240, 235 240, 235 195 L245 185 C245 235, 225 252, 200 252 C175 252, 155 235, 155 185 Z" fill="#201a15" opacity="0.8" />
+
+  <!-- Ears -->
+  <circle cx="150" cy="175" r="10" fill="#ba8e66" />
+  <circle cx="250" cy="175" r="10" fill="#ba8e66" />
+
+  <!-- Glasses -->
+  <g stroke="#bc9544" stroke-width="3" fill="rgba(255,255,255,0.15)">
+    <rect x="162" y="155" width="32" height="24" rx="6" />
+    <rect x="206" y="155" width="32" height="24" rx="6" />
+    <line x1="194" y1="165" x2="206" y2="165" />
+    <line x1="150" y1="165" x2="162" y2="165" />
+    <line x1="238" y1="165" x2="250" y2="165" />
+  </g>
+
+  <!-- Eyes behind glasses -->
+  <circle cx="178" cy="167" r="3.5" fill="#1d2026" />
+  <circle cx="222" cy="167" r="3.5" fill="#1d2026" />
+
+  <!-- Nose & Smile -->
+  <path d="M197 185 L200 195 L196 198 H204" stroke="#8d6540" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <path d="M188 215 Q200 226 212 215" stroke="#8d6540" stroke-width="3.5" stroke-linecap="round" fill="none" />
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" fill="none">
+  <defs>
+    <radialGradient id="bgGrad1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4e1b78" />
+      <stop offset="100%" stop-color="#240c3c" />
+    </radialGradient>
+    <linearGradient id="skinGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#935b37" />
+      <stop offset="100%" stop-color="#693c1d" />
+    </linearGradient>
+    <linearGradient id="sweaterGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffcc00" />
+      <stop offset="100%" stop-color="#e6a800" />
+    </linearGradient>
+    <filter id="shadow1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Halo -->
+  <circle cx="200" cy="200" r="190" fill="url(#bgGrad1)" />
+
+  <!-- Curly Hair Behind -->
+  <g fill="#1a1412" filter="url(#shadow1)">
+    <circle cx="140" cy="150" r="65" />
+    <circle cx="260" cy="150" r="65" />
+    <circle cx="110" cy="200" r="55" />
+    <circle cx="290" cy="200" r="55" />
+    <circle cx="200" cy="115" r="70" />
+    <circle cx="160" cy="105" r="55" />
+    <circle cx="240" cy="105" r="55" />
+  </g>
+
+  <!-- Neck -->
+  <path d="M175 220 L225 220 L228 270 L172 270 Z" fill="url(#skinGrad1)" />
+
+  <!-- Yellow Sweater -->
+  <path d="M110 390 C110 300, 160 260, 200 260 C240 260, 290 300, 290 390 Z" fill="url(#sweaterGrad1)" />
+  <path d="M165 260 Q200 285 235 260 Q200 295 165 260 Z" fill="#c79100" />
+
+  <!-- Face -->
+  <path d="M150 170 C150 135, 250 135, 250 170 C250 225, 225 245, 200 245 C175 245, 150 225, 150 170 Z" fill="url(#skinGrad1)" />
+
+  <!-- Ears & Earrings -->
+  <circle cx="148" cy="180" r="12" fill="#754322" />
+  <circle cx="252" cy="180" r="12" fill="#754322" />
+  <circle cx="146" cy="190" r="6" fill="#f0d58f" />
+  <circle cx="254" cy="190" r="6" fill="#f0d58f" />
+
+  <!-- Front Hair Volume -->
+  <g fill="#110d0c">
+    <circle cx="140" cy="130" r="40" />
+    <circle cx="260" cy="130" r="40" />
+    <circle cx="200" cy="110" r="45" />
+    <circle cx="165" cy="115" r="35" />
+    <circle cx="235" cy="115" r="35" />
+  </g>
+
+  <!-- Sunglasses -->
+  <g fill="#1a1c20" stroke="#f0d58f" stroke-width="4">
+    <!-- Left Lens -->
+    <rect x="156" y="158" width="38" height="26" rx="8" fill="#111317" />
+    <!-- Right Lens -->
+    <rect x="206" y="158" width="38" height="26" rx="8" fill="#111317" />
+    <!-- Bridge -->
+    <path d="M194 168 L206 168" stroke="#f0d58f" stroke-width="4" stroke-linecap="round" />
+    <!-- Glare -->
+    <path d="M162 163 L178 163" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" />
+    <path d="M212 163 L228 163" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Nose & Smile -->
+  <path d="M197 195 Q200 200 203 195" stroke="#5a3116" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M184 212 Q200 228 216 212" stroke="#5a3116" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M188 214 Q200 225 212 214 Z" fill="#ffffff" />
+
+  <!-- Hands / Phone (as in sample image) -->
+  <rect x="184" y="300" width="32" height="60" rx="6" fill="#1e2229" stroke="#333c48" stroke-width="2" />
+  <rect x="187" y="306" width="26" height="42" rx="3" fill="#3a4b63" />
+  <!-- Fingers holding phone -->
+  <ellipse cx="178" cy="330" rx="9" ry="16" fill="#7d4b28" />
+  <ellipse cx="222" cy="330" rx="9" ry="16" fill="#7d4b28" />
+</svg>
