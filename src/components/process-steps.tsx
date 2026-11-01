@@ -6,7 +6,6 @@ import {
   Compass,
   AirplaneTakeoff,
   CheckCircle,
-  ArrowRight,
   ArrowUpRight,
   MapPin,
 } from '@phosphor-icons/react';

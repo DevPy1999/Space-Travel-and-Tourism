@@ -1,3 +1,3 @@
 import {Breadcrumbs,PageIntro,OfferBrowser,InquiryPanel} from '@/components/ui';
-export const metadata={title:'Offers and flyers'};
+export const metadata={title:'Offers and flyers',description:'Browse supplied company flyers and promotional artwork from Space Travel and Tourism.'};
 export default function Offers(){return <><Breadcrumbs items={[{label:'Offers'}]}/><PageIntro eyebrow="A CLOSER LOOK" title="Offers and flyers, clearly presented." text="Browse company flyers and sample promotions in a layout that grows as new artwork is added." image="/assets/images/offers-dubai-night.jpg" alt="Dubai skyline illuminated at night"/><section className="container page-section"><OfferBrowser/></section><InquiryPanel title="Looking for a current offer?" context="currently available promotions"/></>}

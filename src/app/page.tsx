@@ -13,6 +13,11 @@ import {ProcessSteps} from '@/components/process-steps';
 import {HomeMotionContainer} from '@/components/home-motion';
 import {ReviewsShowcase} from '@/components/reviews-showcase';
 
+export const metadata = {
+  title: 'Thoughtful journeys',
+  description: 'Explore flights, hotels, visa assistance, passport renewal and travel packages with Space Travel and Tourism.',
+};
+
 export default function Home() {
   return (
     <HomeMotionContainer>

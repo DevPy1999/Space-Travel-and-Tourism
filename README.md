@@ -21,6 +21,33 @@ pnpm build
 
 Focused browser check: with the server running on port 3000 and Microsoft Edge installed, run `node scripts/smoke.mjs`. It checks all 16 concrete routes, saves screenshots to `review/`, and verifies responsive overflow, loaded images and key interactions. It uses synthetic form values only.
 
+## Local development environment
+
+This project uses Node.js and pnpm. All application and development dependencies
+are declared in `package.json` and pinned in `pnpm-lock.yaml`.
+
+The local Node.js runtime and pnpm are installed under `.tools/`. New VS Code
+terminals use them automatically. In an external Bash terminal, run:
+
+```sh
+export PATH="$PWD/.tools/node/bin:$PATH"
+pnpm dev
+```
+
+An optional Python environment is available in `.venv/`, including pip:
+
+```sh
+source .venv/bin/activate
+```
+
+There are no Python source files or required Python packages in this project.
+The Python environment is separate from the Node.js application dependencies.
+
+VS Code extension recommendations are in `.vscode/extensions.json`: ESLint,
+Tailwind CSS IntelliSense, Playwright, Python and Pylance. TypeScript, JavaScript,
+HTML, CSS and debugging support are built into VS Code. Open Extensions and
+search `@recommended` to install any recommendations that are missing.
+
 ## Routes
 
 - `/`
