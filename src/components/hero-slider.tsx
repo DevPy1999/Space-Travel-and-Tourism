@@ -42,8 +42,8 @@ export const serviceSlides: ServiceSlide[] = [
     whatsappContext: 'hotel accommodation options',
   },
   {
-    image: '/assets/images/hero-service-visa.jpg',
-    alt: 'Consultants reviewing travel documents and visa application paperwork on an executive desk',
+    image: '/assets/images/guidance-airport.jpg',
+    alt: 'International airport terminal concourse with dramatic architectural arches and departing aircraft',
     eyebrow: '03 · VISA ASSISTANCE',
     titleLead: 'Clear guidance,',
     titleAccent: 'for your next step.',
@@ -53,8 +53,8 @@ export const serviceSlides: ServiceSlide[] = [
     whatsappContext: 'visa assistance requirements',
   },
   {
-    image: '/assets/images/hero-service-passport.jpg',
-    alt: 'Passport and travel roadmap prepared on table for departure',
+    image: '/assets/images/service-passport.jpg',
+    alt: 'Burgundy passport and airline boarding pass on dark travel gear',
     eyebrow: '04 · PASSPORT RENEWAL',
     titleLead: 'Practical support,',
     titleAccent: 'for renewal preparations.',

@@ -1,126 +1,95 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  ChatsCircle,
-  Compass,
-  AirplaneTakeoff,
-  CheckCircle,
-  ArrowUpRight,
-  MapPin,
-} from '@phosphor-icons/react';
+import {ArrowUpRight, ChatsCircle, Compass, ShieldCheck} from '@phosphor-icons/react';
 import {WhatsApp} from '@/components/ui';
 
-interface StepItem {
-  step: string;
-  badge: string;
+interface Stage {
+  number: string;
+  tag: string;
   title: string;
   description: string;
-  perks: string[];
   icon: typeof ChatsCircle;
 }
 
-const steps: StepItem[] = [
+const stages: Stage[] = [
   {
-    step: '01',
-    badge: 'FIRST STEP',
-    title: 'Start with a simple conversation',
+    number: '01',
+    tag: 'DISCOVERY',
+    title: 'We listen first.',
     description:
-      'Share your destination, dates, budget, or family preferences with our dedicated travel desk via WhatsApp or visit our Al Khobar office.',
-    perks: [
-      'Direct WhatsApp chat with a specialist',
-      'Quick response times with route advice',
-      'No upfront commitments or hidden fees',
-    ],
+      'Share your destination, dates, and what matters to you. A dedicated specialist shapes the options without automated pressure or commitments.',
     icon: ChatsCircle,
   },
   {
-    step: '02',
-    badge: 'WE HANDLE DETAILS',
-    title: 'We curate & verify your options',
+    number: '02',
+    tag: 'CURATION',
+    title: 'Details curated & verified.',
     description:
-      'Our team compares domestic and international airlines, verifies hotel properties and amenities, and prepares accurate visa checklists.',
-    perks: [
-      'Multi-airline routes & clear baggage rules',
-      'Hand-picked hotels with transparent terms',
-      'Thorough visa document review & guidance',
-    ],
+      'Routes compared, baggage rules clarified, accommodations vetted, and accurate visa checklists prepared with meticulous human care.',
     icon: Compass,
   },
   {
-    step: '03',
-    badge: 'PEACE OF MIND',
-    title: 'Wheels up with dedicated support',
+    number: '03',
+    tag: 'PEACE OF MIND',
+    title: 'With you until return.',
     description:
-      'Receive your e-tickets, hotel vouchers, and departure folders ready to go. Our team remains on standby throughout your entire journey.',
-    perks: [
-      'Confirmed bookings & organized travel folder',
-      '24/7 emergency travel desk support',
-      'Fast assistance with flight or itinerary changes',
-    ],
-    icon: AirplaneTakeoff,
+      'Confirmed bookings and digital vouchers delivered ready to fly, with our specialist team on standby whenever plans evolve.',
+    icon: ShieldCheck,
   },
 ];
 
 export function ProcessSteps() {
   return (
-    <section className="section container process-section" aria-label="How we work">
-      {/* Section Header */}
-      <div className="process-header">
-        <span className="eyebrow">A CLEARER PATH FORWARD</span>
-        <h2 className="process-title">How we bring your journey together.</h2>
-        <p className="process-subtitle">
-          No automated confusion or fine-print surprises. Just thoughtful, personal assistance from the first question to your safe return.
+    <section className="curated-journey-section container" aria-label="Our Travel Approach">
+      {/* Editorial Header */}
+      <div className="curated-journey-header">
+        <span className="eyebrow curated-eyebrow">A CLEARER PATH FORWARD</span>
+        <h2 className="curated-title">How thoughtful travel comes together.</h2>
+        <p className="curated-subtitle">
+          No automated confusion or hidden surprises. Just personal, attentive planning from your first idea to your safe return.
         </p>
       </div>
 
-      {/* 3 Progressive Steps Grid */}
-      <div className="process-grid-wrapper">
-        {/* Subtle desktop connector line */}
-        <div className="process-connector" aria-hidden="true" />
+      {/* Horizontal Minimalist Timeline Track */}
+      <div className="curated-timeline-track">
+        <div className="curated-timeline-connector" aria-hidden="true" />
 
-        <ol className="process-grid">
-          {steps.map((item) => {
-            const Icon = item.icon;
+        <div className="curated-stages-grid">
+          {stages.map((stage) => {
+            const Icon = stage.icon;
             return (
-              <li key={item.step} className="process-card">
-                <div className="process-card-header">
-                  <div className="process-icon-box">
-                    <Icon size={28} weight="duotone" />
+              <div key={stage.number} className="curated-stage-item">
+                <div className="curated-stage-top">
+                  <span className="curated-stage-num">{stage.number}</span>
+                  <div className="curated-stage-icon">
+                    <Icon size={22} weight="duotone" />
                   </div>
-                  <span className="process-step-pill">{item.step}</span>
                 </div>
 
-                <span className="process-card-badge">{item.badge}</span>
-                <h3 className="process-card-title">{item.title}</h3>
-                <p className="process-card-desc">{item.description}</p>
+                <div className="curated-stage-divider" aria-hidden="true" />
 
-                <ul className="process-card-perks">
-                  {item.perks.map((perk, i) => (
-                    <li key={i}>
-                      <CheckCircle size={17} weight="fill" className="perk-check" />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
+                <span className="curated-stage-tag">{stage.tag}</span>
+                <h3 className="curated-stage-title">{stage.title}</h3>
+                <p className="curated-stage-desc">{stage.description}</p>
+              </div>
             );
           })}
-        </ol>
+        </div>
       </div>
 
-      {/* Bottom Conversion Action Bar */}
-      <div className="process-action-bar">
-        <div className="process-action-info">
-          <h4>Ready to plan your next trip?</h4>
-          <p>Talk to our travel team right now or schedule a consultation in Al Khobar.</p>
-        </div>
-        <div className="process-action-buttons">
-          <WhatsApp label="Start on WhatsApp" context="planning my journey with your 3-step process" variant="pill-gold" />
-          <Link href="/contact" className="pill-btn pill-btn-secondary">
-            <MapPin size={18} weight="bold" />
-            <span>Visit Our Office</span>
-            <span className="pill-btn-icon" aria-hidden="true"><ArrowUpRight size={15} weight="bold" /></span>
+      {/* Quiet, elegant footer concierge line */}
+      <div className="curated-journey-footer">
+        <p>Every journey begins with a conversation.</p>
+        <div className="curated-footer-actions">
+          <WhatsApp
+            label="Speak with a Travel Specialist"
+            context="planning my upcoming journey"
+            variant="pill-gold"
+          />
+          <Link href="/about" className="curated-learn-link">
+            <span>Learn about our approach</span>
+            <ArrowUpRight size={15} weight="bold" />
           </Link>
         </div>
       </div>
