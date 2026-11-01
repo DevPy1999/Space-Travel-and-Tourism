@@ -37,14 +37,14 @@
 
 .floating-navbar-pill {
   pointer-events: auto;
-  max-width: 1180px;
-  width: calc(100% - 40px);
+  max-width: 1220px;
+  width: calc(100% - 48px);
   margin-inline: auto;
-  height: 76px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px 8px 24px;
+  padding: 0 16px 0 32px;
   background: #ffffff;
   border: 1px solid rgba(1, 33, 71, 0.08);
   border-radius: 9999px;
@@ -57,56 +57,78 @@
               background-color 0.35s ease;
 }
 
-/* Scrolled state: gracefully shrinks height, width & internal elements with pure smooth elegance */
+/* Scrolled state */
 .floating-navbar-pill.is-scrolled {
   height: 60px;
-  max-width: 1040px;
-  padding: 6px 14px 6px 20px;
+  max-width: 1060px;
+  padding: 0 14px 0 26px;
   background: #ffffff;
   border-color: rgba(1, 33, 71, 0.12);
   box-shadow: 0 16px 40px rgba(1, 33, 71, 0.14);
 }
 
+.floating-navbar-pill .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.site-header.floating-navbar-header .floating-navbar-pill .brand-mark,
 .floating-navbar-pill .brand-mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 52px;
-  width: 25px;
+  height: 46px !important;
+  width: 21px !important;
+  flex: 0 0 21px !important;
+  flex-basis: 21px !important;
   color: var(--color-brand);
-  flex-shrink: 0;
   transition: height 0.35s cubic-bezier(0.25, 1, 0.5, 1), width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+.floating-navbar-pill .brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.site-header.floating-navbar-header .floating-navbar-pill.is-scrolled .brand-mark,
 .floating-navbar-pill.is-scrolled .brand-mark {
-  height: 40px;
-  width: 19px;
+  height: 38px !important;
+  width: 17px !important;
+  flex: 0 0 17px !important;
+  flex-basis: 17px !important;
 }
 
 .floating-navbar-pill .brand > span {
-  font-size: 16.5px;
-  letter-spacing: 0.9px;
+  font-size: 16px;
+  letter-spacing: 0.8px;
   font-weight: 800;
   line-height: 1.15;
+  color: var(--color-navy);
   transition: font-size 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .floating-navbar-pill.is-scrolled .brand > span {
-  font-size: 14.5px;
-  letter-spacing: 0.7px;
+  font-size: 14px;
+  letter-spacing: 0.6px;
 }
 
 .floating-navbar-pill .brand small {
   display: block;
-  font-size: 8px;
-  letter-spacing: 2.5px;
+  font-size: 7.5px;
+  letter-spacing: 2.6px;
   color: var(--color-gold-accessible);
-  margin-top: 3px;
+  font-weight: 600;
+  margin-top: 2px;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .floating-navbar-pill.is-scrolled .brand small {
-  font-size: 7px;
+  font-size: 6.5px;
   letter-spacing: 2px;
   margin-top: 1px;
 }
@@ -503,16 +525,91 @@
   flex-wrap: wrap;
 }
 
-/* Responsive queries */
+/* Responsive queries for floating navbar */
+@media (max-width: 1100px) and (min-width: 861px) {
+  .floating-navbar-pill {
+    padding: 0 14px 0 28px;
+    height: 68px;
+  }
+  .floating-navbar-pill .desktop-nav {
+    gap: 16px;
+    font-size: 13.5px;
+  }
+  .site-header.floating-navbar-header .floating-navbar-pill .brand-mark,
+  .floating-navbar-pill .brand-mark {
+    height: 42px !important;
+    width: 19px !important;
+    flex-basis: 19px !important;
+  }
+  .floating-navbar-pill .brand > span {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 860px) {
   .floating-navbar-pill .desktop-nav {
-    display: none;
+    display: none !important;
   }
   .floating-navbar-pill {
-    height: 66px;
-    padding: 6px 12px 6px 18px;
-    width: calc(100% - 24px);
+    height: 64px;
+    padding: 0 12px 0 24px;
+    width: calc(100% - 32px);
   }
+  .site-header.floating-navbar-header .floating-navbar-pill .brand-mark,
+  .floating-navbar-pill .brand-mark {
+    height: 38px !important;
+    width: 17px !important;
+    flex-basis: 17px !important;
+  }
+  .floating-navbar-pill .brand > span {
+    font-size: 14.5px;
+  }
+  .floating-navbar-pill .mobile-toggle {
+    display: grid !important;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .floating-navbar-pill {
+    height: 58px;
+    padding: 0 10px 0 18px;
+    width: calc(100% - 20px);
+  }
+  .floating-navbar-pill .brand {
+    gap: 8px;
+  }
+  .site-header.floating-navbar-header .floating-navbar-pill .brand-mark,
+  .floating-navbar-pill .brand-mark {
+    height: 32px !important;
+    width: 14.5px !important;
+    flex-basis: 14.5px !important;
+  }
+  .floating-navbar-pill .brand > span {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .floating-navbar-pill .brand small {
+    font-size: 6.5px;
+    letter-spacing: 1.8px;
+  }
+  .floating-navbar-pill .header-actions {
+    gap: 6px;
+  }
+  .floating-navbar-pill .pill-btn,
+  .floating-navbar-pill .button.pill-btn {
+    padding: 7px 12px;
+    font-size: 11.5px;
+    min-height: 36px;
+  }
+  .floating-navbar-pill .pill-lang {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+}
   .hero-editorial-wrapper {
     padding: 10px 14px 32px;
   }
