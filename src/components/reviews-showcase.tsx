@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
-import { CaretLeft, CaretRight, Star } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, Star, CheckCircle } from '@phosphor-icons/react';
 import { reviewsData, ReviewItem } from '@/data/reviews';
+
+const AUTO_PLAY_INTERVAL = 5000;
 
 export function ReviewsShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -11,8 +13,8 @@ export function ReviewsShowcase() {
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
   const [isPaused, setIsPaused] = useState(false);
   const isBusy = useRef(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Touch swipe support
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
@@ -34,9 +36,9 @@ export function ReviewsShowcase() {
           setTimeout(() => {
             setSlidePhase('idle');
             isBusy.current = false;
-          }, 320);
+          }, 280);
         });
-      }, 200);
+      }, 180);
     },
     [currentIndex]
   );
@@ -60,13 +62,17 @@ export function ReviewsShowcase() {
     [currentIndex, transitionTo]
   );
 
-  // Auto-play interval with pause on hover
+  // Auto-play timer (resets whenever currentIndex or isPaused changes)
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(() => {
+
+    timerRef.current = setInterval(() => {
       nextSlide();
-    }, 7000);
-    return () => clearInterval(timer);
+    }, AUTO_PLAY_INTERVAL);
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
   }, [isPaused, nextSlide]);
 
   // Keyboard navigation
@@ -90,7 +96,7 @@ export function ReviewsShowcase() {
   const handleTouchEnd = () => {
     if (!touchStartX.current || !touchEndX.current) return;
     const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 45) {
+    if (Math.abs(diff) > 40) {
       if (diff > 0) {
         nextSlide();
       } else {
@@ -98,7 +104,6 @@ export function ReviewsShowcase() {
       }
     }
     touchStartX.current = null;
-    touchEndX.current = null;
   };
 
   return (
@@ -108,71 +113,36 @@ export function ReviewsShowcase() {
       aria-label="Traveller Reviews and Testimonials"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
     >
-      {/* Editorial Split Background: Navy on the left, Navbar Gold on the right */}
-      <div className="reviews-split-backdrop" aria-hidden="true">
-        <div className="backdrop-half backdrop-left" />
-        <div className="backdrop-half backdrop-right" />
-      </div>
-
       <div className="container reviews-content-wrapper">
-        {/* Heading directly inside review section - Clean & Unboxed */}
+        {/* Section Heading */}
         <div className="reviews-heading-inside">
           <span className="eyebrow reviews-eyebrow">TRAVELLER STORIES</span>
           <h2 className="reviews-title">The experience, in their words.</h2>
+          <p className="reviews-subtitle">Real experiences and verified journeys shared by our travellers.</p>
         </div>
 
         {/* Central Featured Review Card */}
         <div className="reviews-card-container">
           <article
-            className={`review-card phase-${slidePhase} dir-${slideDirection}`}
+            className={`review-card phase-${slidePhase} dir-${slideDirection}${isPaused ? ' is-paused' : ''}`}
             aria-live="polite"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
           >
-            {/* Left Accent Pill Bookmark in Unified Gold */}
-            <div
-              className="review-accent-pill-wrapper"
-              aria-hidden="true"
-            >
-              <svg
-                className="review-accent-pill-svg"
-                viewBox="0 0 46 220"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M14 6 C6.268 6 0 12.268 0 20 L0 52 C0 59.732 6.268 66 14 66 L22 66 C29.732 66 36 72.268 36 80 L36 200 C36 211.046 27.046 220 16 220 L16 220 C29.255 220 40 209.255 40 196 L40 30 C40 16.745 29.255 6 16 6 Z"
-                  fill="var(--color-gold)"
-                  opacity="0.95"
-                />
-                <rect
-                  x="6"
-                  y="12"
-                  width="18"
-                  height="196"
-                  rx="9"
-                  fill="var(--color-gold)"
-                />
-              </svg>
-            </div>
-
-            {/* Left Avatar with Navy Halo & Real Photography */}
+            {/* Left Avatar with Halo */}
             <div className="review-avatar-column">
-              <div
-                className="review-avatar-halo"
-                style={{ backgroundColor: current.haloColor }}
-              >
+              <div className="review-avatar-halo">
                 <div className="review-avatar-ring">
                   <Image
                     key={current.id}
                     src={current.avatar}
                     alt={current.avatarAlt}
-                    width={200}
-                    height={200}
+                    width={180}
+                    height={180}
                     className="review-avatar-img"
                     priority
                   />
@@ -182,11 +152,11 @@ export function ReviewsShowcase() {
 
             {/* Right Content Column */}
             <div className="review-content-column">
-              {/* Top Double Quote Mark in Unified Gold */}
+              {/* Top Double Quote Mark */}
               <div className="review-quote-icon-top" aria-hidden="true">
                 <svg
-                  width="38"
-                  height="28"
+                  width="36"
+                  height="26"
                   viewBox="0 0 38 28"
                   fill="var(--color-gold)"
                   xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +170,11 @@ export function ReviewsShowcase() {
                 <div className="review-author-info">
                   <span className="review-author-name">{current.name}</span>
                   <span className="review-author-divider">—</span>
-                  <span className="review-author-role">{current.role} · {current.location}</span>
+                  <span className="review-author-role">{current.role}</span>
+                  <span className="review-verified-badge">
+                    <CheckCircle size={13} weight="fill" />
+                    <span>Verified Journey</span>
+                  </span>
                 </div>
 
                 <div
@@ -210,7 +184,7 @@ export function ReviewsShowcase() {
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      size={18}
+                      size={17}
                       weight="fill"
                       className="review-star-icon"
                     />
@@ -218,7 +192,7 @@ export function ReviewsShowcase() {
                 </div>
               </div>
 
-              {/* Animated Text Body Section */}
+              {/* Text Stage */}
               <div className="review-text-stage">
                 <h3 className="review-headline">{current.headline}</h3>
                 <blockquote className="review-body-text">
@@ -226,9 +200,8 @@ export function ReviewsShowcase() {
                 </blockquote>
               </div>
 
-              {/* Bottom Row: Pagination Indicator + Controls + Closing Quote */}
+              {/* Footer Row: Pill Pagination Track with Progress + Navigation Arrows */}
               <div className="review-footer-row">
-                {/* Modern Pill Pagination Carousel Track */}
                 <div
                   className="review-pagination-track"
                   role="tablist"
@@ -245,12 +218,13 @@ export function ReviewsShowcase() {
                         aria-label={`Go to review ${idx + 1} of ${total}: ${review.name}`}
                         className={`review-pill-indicator ${isActive ? 'is-active' : ''}`}
                         onClick={() => goToSlide(idx)}
-                      />
+                      >
+                        {isActive && <span key={`progress-${currentIndex}`} className="review-pill-fill" />}
+                      </button>
                     );
                   })}
                 </div>
 
-                {/* Subtle Slide Controls & Closing Quote */}
                 <div className="review-footer-actions">
                   <div className="review-nav-arrows">
                     <button
@@ -271,11 +245,10 @@ export function ReviewsShowcase() {
                     </button>
                   </div>
 
-                  {/* Closing Quote Mark in Unified Gold */}
                   <div className="review-quote-icon-bottom" aria-hidden="true">
                     <svg
-                      width="38"
-                      height="28"
+                      width="36"
+                      height="26"
                       viewBox="0 0 38 28"
                       fill="var(--color-gold)"
                       xmlns="http://www.w3.org/2000/svg"
