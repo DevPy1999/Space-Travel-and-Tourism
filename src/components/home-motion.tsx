@@ -142,6 +142,14 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
       observer.observe(container);
     };
 
+    // The current hero combines the image and copy in a single sliding canvas.
+    if (!heroCopy) registerReveal(heroVisual as HTMLElement | null, 'scale-up', 120);
+
+    // The merged planning section uses the same stagger as the package cards.
+    registerReveal(root.querySelector('.curated-journey-header'), 'fade-up', 120);
+    registerStaggerGroup(root.querySelector('.curated-stages-grid'), '.curated-stage-item', 'fade-up', 160, 140);
+    registerReveal(root.querySelector('.curated-journey-footer'), 'fade-up', 180);
+
     // --- Section 2: Trust Strip ---
     const trustIntro = root.querySelector<HTMLElement>('.trust-strip .trust-intro');
     registerReveal(trustIntro, 'fade-up', 120);
@@ -175,8 +183,8 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
     registerStaggerGroup(offersGrid, '.offer-card', 'fade-up', 200, 170);
 
     // --- Section 7: Why Space Travel ---
-    const whyPhoto = root.querySelector<HTMLElement>('.why-photo');
-    registerReveal(whyPhoto, 'scale-up', 160);
+    const whyFeature = root.querySelector<HTMLElement>('.why-feature');
+    registerReveal(whyFeature, 'fade-up', 160);
     const whyPanel = root.querySelector<HTMLElement>('.why-panel');
     if (whyPanel) {
       const whyEyebrow = whyPanel.querySelector<HTMLElement>('.eyebrow');
@@ -198,40 +206,17 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
     const testimonialGrid = root.querySelector<HTMLElement>('.testimonial-grid');
     registerStaggerGroup(testimonialGrid, '.testimonial-card', 'fade-up', 280, 130);
 
+    // Animate the outside of the reviews, leaving their internal cross-fades alone.
+    registerReveal(root.querySelector('.reviews-heading-inside'), 'fade-up', 120);
+    registerReveal(root.querySelector('.reviews-card-container'), 'fade-up', 200);
+    registerReveal(root.querySelector('.reviews-content-wrapper > .review-footer-row'), 'fade-up', 260);
+
     // --- Section 9: Inquiry Panel ---
-    const inquiryPanel = root.querySelector<HTMLElement>('.inquiry-panel');
+    const inquiryPanel = root.querySelector<HTMLElement>('.inquiry-panel, .home-contact-panel');
     registerReveal(inquiryPanel, 'scale-up', 180);
 
-    // 4. SUBTLE EDITORIAL PARALLAX (Desktop only, restrained 12-18px)
-    let animationFrame = 0;
-    const editorialNumber = root.querySelector<HTMLElement>('.editorial-number');
-    const onScroll = () => {
-      if (window.innerWidth < 900 || !editorialNumber) return;
-      const rect = editorialNumber.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      if (rect.top < viewportHeight && rect.bottom > 0) {
-        const offset = ((rect.top - viewportHeight / 2) / viewportHeight) * 24;
-        editorialNumber.style.transform = `translateY(${Math.round(offset)}px)`;
-      }
-    };
-
-    const handleScroll = () => {
-      if (!animationFrame) {
-        animationFrame = requestAnimationFrame(() => {
-          onScroll();
-          animationFrame = 0;
-        });
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, {passive: true});
-
-    // 5. Cleanup observer & listeners
-    cleanups.push(() => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
-      if (animationFrame) cancelAnimationFrame(animationFrame);
-    });
+    // Disconnect the reveal observer when the page unmounts.
+    cleanups.push(() => observer.disconnect());
 
     // 6. Listen for reduced motion preference changes
     const onPreferenceChange = (e: MediaQueryListEvent) => {
@@ -247,6 +232,12 @@ export function HomeMotionContainer({children}: {children: React.ReactNode}) {
 
     return () => {
       cleanups.forEach(fn => fn());
+      root.classList.remove('home-motion-active');
+      root.querySelectorAll<HTMLElement>('.hm-reveal').forEach(el => {
+        el.classList.remove('hm-reveal', 'hm-fade-up', 'hm-scale-up', 'hm-fade-left', 'hm-fade-right', 'is-revealed');
+        el.style.removeProperty('transition-delay');
+        delete el.dataset.revealDelay;
+      });
     };
   }, []);
 

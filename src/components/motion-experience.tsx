@@ -34,8 +34,23 @@ export function MotionExperience(){
           });
         },{threshold:.08});
         if(pathname!=='/'){
-          document.querySelectorAll('main .section-heading, main .page-intro-copy, main .package-card, main .content-block').forEach(element=>reveal?.observe(element));
+          const pageTargets = [
+            'main [data-reveal]',
+            'main .section-heading', 'main .page-intro-copy', 'main .page-intro-media',
+            'main .package-card', 'main .content-block', 'main .service-card',
+            'main .detail-hero > div', 'main .aside-panel',
+            'main .about-approach-photo', 'main .about-approach-copy',
+            'main .mission-portrait', 'main .mission-plaque',
+            'main .partners-heading', 'main .partner-carousel',
+            'main .contact-methods > div', 'main .contact-office-block',
+            'main .location-card', 'main .contact-form',
+            'main .offer-card', 'main .offer-detail > div',
+            'main .inquiry-panel', 'main .trust-strip .trust-intro', 'main .trust-card',
+          ];
+          document.querySelectorAll(pageTargets.join(',')).forEach(element=>reveal?.observe(element));
         }
+        // Footer content appears on every route; the aircraft keeps its own motion.
+        document.querySelectorAll('.site-footer .footer-intro, .site-footer .footer-grid > div, .site-footer .footer-bottom').forEach(element=>reveal?.observe(element));
       }
       const marqueeObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.target.classList.toggle('is-offscreen',!entry.isIntersecting));});
       document.querySelectorAll('.partner-carousel').forEach(element=>marqueeObserver.observe(element));

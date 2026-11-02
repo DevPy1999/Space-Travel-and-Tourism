@@ -24,7 +24,7 @@ export const reviewsData: ReviewItem[] = [
     headline: 'AMAZING CUSTOMER SERVICE',
     quote:
       'I needed a refund and last-minute schedule adjustment for flights and bookings that changed unexpectedly. I experienced great customer service and every question was resolved in a calm, timely manner. Truly attentive care!',
-    avatar: '/assets/images/avatars/reviewer-1.jpg',
+    avatar: '/assets/images/avatars/reviewer-1-daylight.webp',
     avatarAlt: 'Portrait of Kate Rogers',
     avatarInitials: 'KR',
     haloColor: '#0a2044',
