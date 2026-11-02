@@ -54,7 +54,7 @@ export const serviceSlides: ServiceSlide[] = [
   },
   {
     image: '/assets/images/service-passport.jpg',
-    alt: 'Burgundy passport and airline boarding pass on dark travel gear',
+    alt: 'Burgundy passport with United Kingdom crest resting on an international travel route map with photography gear',
     eyebrow: '04 · PASSPORT RENEWAL',
     titleLead: 'Practical support,',
     titleAccent: 'for renewal preparations.',
