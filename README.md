@@ -137,7 +137,7 @@ The homepage includes three sample testimonial stories so stakeholder review see
 
 Review the homepage on desktop and mobile first, then Services, Visa Assistance, Offers, the flyer viewer and Contact. Confirm brand balance, readability, service hierarchy, package/offer prominence, map placement and inquiry placement. Resolve placeholder content after the design direction is approved. Stop at design review; no production or deployment work is included.
 
-## Verification status — 25 September 2026
+## Verification status — 16 November 2026
 
 - `pnpm lint`: passed.
 - `pnpm typecheck`: passed.
