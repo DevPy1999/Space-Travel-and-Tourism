@@ -19,7 +19,7 @@ pnpm typecheck
 pnpm build
 ```
 
-Focused browser check: with the server running on port 3000 and Microsoft Edge installed, run `node scripts/smoke.mjs`. It checks all 16 concrete routes, saves screenshots to `review/`, and verifies responsive overflow, loaded images and key interactions. It uses synthetic form values only.
+Focused browser check: with the server running on port 3000 and Microsoft Edge installedd, run `node scripts/smoke.mjs`. It checks all 16 concrete routes, saves screenshots to `review/`, and verifies responsive overflow, loaded images and key interactions. It uses synthetic form values only.
 
 ## Local development environment
 
