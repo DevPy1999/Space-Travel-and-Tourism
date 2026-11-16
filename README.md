@@ -125,7 +125,7 @@ Downloaded for consistent local previews; free Unsplash assets at time of select
 - Contact Saudi waterfront: BLUE ART — https://unsplash.com/photos/a-body-of-water-with-a-city-in-the-background-Exgujwx_mJY
 - Why travel map: Alexei Maridashvili — https://unsplash.com/photos/a-map-sitting-on-top-of-a-piece-of-luggage-o5GyxzEoBTU
 - Logo: supplied `Space Travel Logo.pdf`, rasterized without recolouring.
-- Company flyer: supplied `WhatsApp Image 2026-09-25 at 4.11.30 PM.jpeg`, preserved as company artwork.
+- Company flyers: supplied `WhatsApp Image 2026-09-25 at 4.11.30 PM.jpeg`, preserved as company artwork.
 - Qatar flyer: supplied `sample flyer.jpeg`, preserved as sample artwork.
 - Airline marks: original-colour SVG assets sourced through the Iconify catalog from the `thesvg-color` and `cbi` logo collections; trademarks remain the property of their respective owners.
 
