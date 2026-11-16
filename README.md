@@ -131,7 +131,7 @@ Downloaded for consistent local previews; free Unsplash assets at time of select
 
 ## Testimonials
 
-The homepage includes three sample testimonial stories so stakeholder review sees the finished design. Each card is labelled **Sample review · Prototype copy**. Replace them with customer feedback that Space Travel has verified and has permission to publish before launch.
+The homepage include three sample testimonial stories so stakeholder review sees the finished design. Each card is labelled **Sample review · Prototype copy**. Replace them with customer feedback that Space Travel has verified and has permission to publish before launch.
 
 ## Stakeholder review
 
