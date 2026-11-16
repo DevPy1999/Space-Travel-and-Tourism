@@ -378,7 +378,8 @@
   touch-action: manipulation;
 }
 
-.hero-nav-arrow:hover {
+.hero-nav-arrow:hover,
+.hero-nav-arrow.is-pressed {
   background: var(--color-gold);
   color: #ffffff;
   transform: translateY(-50%) scale(1.08);
@@ -386,7 +387,8 @@
   border-color: var(--color-gold);
 }
 
-.hero-nav-arrow:active {
+.hero-nav-arrow:active,
+.hero-nav-arrow.is-pressed {
   transform: translateY(-50%) scale(0.96);
 }
 
@@ -399,7 +401,8 @@
   left: 20px;
 }
 
-.hero-nav-prev:hover svg {
+.hero-nav-prev:hover svg,
+.hero-nav-prev.is-pressed svg {
   transform: translateX(-2px);
 }
 
@@ -407,32 +410,22 @@
   right: 20px;
 }
 
-.hero-nav-next:hover svg {
+.hero-nav-next:hover svg,
+.hero-nav-next.is-pressed svg {
   transform: translateX(2px);
 }
 
 /* Replaced by refined mobile hero-nav-arrow docking */
 
 
-/* Soft daylight scrim strictly on the left content zone:
-   - High contrast backing for dark navy typography.
-   - Fades out cleanly to 100% transparent across the rest of the canvas.
-   - Zero milky haze or vertical wash over the scenery. */
+/* Neutral shadow behind copy; no blue color wash. */
 .hero-canvas-scrim {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0 auto 0 0;
   width: min(800px, 68vw);
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(1,33,71, 0.95) 0%,
-    rgba(1,33,71, 0.85) 42%,
-    rgba(1, 33, 71, 0.35) 75%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.60) 42%, rgba(0,0,0,.20) 75%, transparent 100%);
 }
 
 .hero-canvas-content {
@@ -466,12 +459,15 @@
   align-self: flex-start;
 }
 
-.hero-group-link { position: absolute; z-index: 4; top: 18px; left: 12px; display: block; width: 88px; background: transparent; }
-.hero-group-link img { display: block; width: 100%; height: auto; }
+.hero-group-link { position: absolute; z-index: 4; top: 24px; right: 24px; left: auto; display: flex; flex-direction: column; align-items: center; gap: 7px; width: auto; padding: 12px 16px; background: transparent; border: 0; border-radius: 0; }
+.hero-group-label { color: #202020; font-size: 11px; font-weight: 800; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff, 0 -1px 2px #fff; }
+.hero-group-link img { display: block; width: 88px; height: auto; flex-shrink: 0; }
 .hero-group-link:focus-visible { outline-color: var(--color-gold-light); }
 .homepage-motion-root .hero-reel-slide--company .hero-canvas-content { padding-top: 132px; }
 @media (max-width: 540px) {
-  .hero-group-link { top: 16px; left: 10px; width: 76px; }
+  .hero-group-link { top: 72px; right: 16px; left: auto; gap: 6px; padding: 10px 12px; }
+  .hero-group-link img { width: 68px; }
+  .hero-group-label { font-size: 10px; }
   .homepage-motion-root .hero-reel-slide--company .hero-canvas-content { padding-top: 116px; }
 }
 
@@ -606,31 +602,6 @@
     width: 100%;
     box-sizing: border-box;
   }
-  /* Deep Midnight Luxury Blue scrim: top 35-40% completely unmasked for vivid photography */
-  .hero-canvas-scrim {
-    width: 100%;
-    top: auto;
-    bottom: 0;
-    height: 75%;
-    background: linear-gradient(
-      180deg,
-      rgba(1,33,71, 0) 0%,
-      rgba(1,33,71, 0.52) 22%,
-      rgba(1,33,71, 0.90) 55%,
-      var(--color-navy) 100%
-    );
-  }
-  .hero-canvas-stage:after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 80px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 2;
-  }
   /* Top-right docked arrows on mobile, leaving headline & copy 100% unobstructed */
   .hero-nav-arrow {
     top: 18px;
@@ -642,12 +613,14 @@
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   }
-  .hero-nav-arrow:hover {
+  .hero-nav-arrow:hover,
+.hero-nav-arrow.is-pressed {
     background: var(--color-gold);
     border-color: var(--color-gold);
     transform: scale(1.06);
   }
-  .hero-nav-arrow:active {
+  .hero-nav-arrow:active,
+.hero-nav-arrow.is-pressed {
     transform: scale(0.95);
   }
   .hero-nav-prev {
@@ -3466,4 +3439,11 @@
   .about-vision-panel { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 26px; border-top-right-radius: 36px; }
   .about-vision-statement { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(188,149,68,.4); }
   .vision-path { margin-top: 22px; }
+}
+
+@media (max-width: 860px) {
+  .hero-canvas-scrim {
+    inset: auto 0 0; width: 100%; height: 75%;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.40) 22%, rgba(0,0,0,.76) 55%, rgba(0,0,0,.88) 100%);
+  }
 }

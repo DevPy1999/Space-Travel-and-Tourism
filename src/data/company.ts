@@ -6,7 +6,7 @@ export const company = {
   affiliation: 'Part of Aswad Group',
   founded: 1978,
   groupLogo: '/assets/logo/aswad-group.svg',
-  groupLogoHero: '/assets/logo/aswad-group-hero.svg',
+  groupLogoHero: '/assets/logo/aswad-group.svg',
   groupWebsite: 'https://www.aswadgroup.com/',
   groupUrl: 'https://www.aswadgroup.com/info/space-travel',
   iataCode: '71 20027 5',

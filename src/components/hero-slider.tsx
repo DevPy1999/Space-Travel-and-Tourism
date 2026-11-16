@@ -25,8 +25,8 @@ export interface ServiceSlide {
 
 export const serviceSlides: ServiceSlide[] = [
   {
-    image: '/assets/images/services-terminal.jpg',
-    alt: 'Travellers in a bright airport terminal preparing for their next journey',
+    image: '/assets/images/hero-personal-travel-consultation-v2.png',
+    alt: 'Space Travel consultant reviewing an itinerary with a business traveller, with the company logo on the office wall',
     imagePosition: 'center 50%',
     eyebrow: '01 · SPACE TRAVEL AND TOURISM',
     showGroupLogo: true,
@@ -120,6 +120,9 @@ export default function HeroSlider() {
   const [position, setPosition] = useState(1);
   const [animated, setAnimated] = useState(true);
   const busy = useRef(false);
+  const [pressedArrow, setPressedArrow] = useState<number | null>(null);
+  const arrowFeedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const carouselRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
   const [manualChange, setManualChange] = useState(0);
@@ -172,13 +175,43 @@ export default function HeroSlider() {
     return () => clearInterval(timer);
   }, [manualChange, move]);
 
-  const navigate = (direction: number) => {
+  useEffect(() => () => {
+    if (arrowFeedbackTimer.current !== null) clearTimeout(arrowFeedbackTimer.current);
+  }, []);
+
+  const navigate = useCallback((direction: number) => {
+    if (busy.current) return;
+    setPressedArrow(direction);
+    if (arrowFeedbackTimer.current !== null) clearTimeout(arrowFeedbackTimer.current);
+    arrowFeedbackTimer.current = setTimeout(() => setPressedArrow(null), 220);
     move(direction);
     setManualChange(current => current + 1);
-  };
+  }, [move]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const carousel = carouselRef.current;
+      const target = event.target;
+      if (!carousel || !(target instanceof HTMLElement)) return;
+      if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="tablist"], [role="menu"], [role="dialog"]')) return;
+      // Page-level shortcuts apply only while the hero is visible and no other control has focus.
+      if (target !== document.body && target !== document.documentElement && !carousel.contains(target)) return;
+      const bounds = carousel.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      event.preventDefault();
+      navigate(event.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [navigate]);
 
   return (
     <section
+      ref={carouselRef}
+      tabIndex={0}
+      aria-keyshortcuts="ArrowLeft ArrowRight"
       className="hero-editorial-wrapper"
       aria-label="Welcome to Space Travel"
       aria-roledescription="carousel"
@@ -233,6 +266,7 @@ export default function HeroSlider() {
               </div>
               {slide.showGroupLogo && (
                 <a href={company.groupWebsite} className="hero-group-link" target="_blank" rel="noopener noreferrer" aria-label="Part of Aswad Group — visit group website (opens in a new tab)">
+                  <span className="hero-group-label">Part of</span>
                   <Image src={company.groupLogoHero} alt="Aswad Group" width={152} height={137}/>
                 </a>
               )}
@@ -257,10 +291,10 @@ export default function HeroSlider() {
             </article>
           ))}
         </div>
-        <button type="button" className="hero-nav-arrow hero-nav-prev" onClick={() => navigate(-1)} aria-label="Previous service slide">
+        <button type="button" className={`hero-nav-arrow hero-nav-prev${pressedArrow === -1 ? ' is-pressed' : ''}`} onClick={() => navigate(-1)} aria-label="Previous service slide">
           <CaretLeft size={22} weight="bold" />
         </button>
-        <button type="button" className="hero-nav-arrow hero-nav-next" onClick={() => navigate(1)} aria-label="Next service slide">
+        <button type="button" className={`hero-nav-arrow hero-nav-next${pressedArrow === 1 ? ' is-pressed' : ''}`} onClick={() => navigate(1)} aria-label="Next service slide">
           <CaretRight size={22} weight="bold" />
         </button>
       </div>
